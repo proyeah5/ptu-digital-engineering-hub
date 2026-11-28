@@ -1,0 +1,711 @@
+/* ==========================================================================
+   PTU 电气与钣金集成可视化 — 页面专属样式
+   复用全站设计变量（--bg / --panel / --text / --accent / --accent-2 ...）
+   ========================================================================== */
+
+/* ---------- 可视化区段通用 ---------- */
+.viz-section {
+  margin-bottom: 28px;
+}
+
+.viz-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(300px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.viz-canvas {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.viz-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel-2);
+}
+
+.viz-toolbar-title {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--text-2);
+}
+
+.viz-config {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cfg-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-right: 2px;
+}
+
+.cfg-sep {
+  color: var(--line-strong);
+  font-size: 14px;
+}
+
+.cfg-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--text-2);
+  cursor: pointer;
+  user-select: none;
+}
+
+.cfg-check input {
+  accent-color: var(--accent);
+}
+
+.cfg-btn {
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.cfg-btn:hover {
+  border-color: var(--accent-2);
+  color: var(--accent-2);
+}
+
+.cfg-btn.is-active {
+  background: var(--cyan-soft);
+  border-color: rgba(14, 116, 144, 0.4);
+  color: #0e7490;
+}
+
+/* SVG 画布 */
+.svg-wrap {
+  background:
+    linear-gradient(rgba(90, 130, 190, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(90, 130, 190, 0.05) 1px, transparent 1px),
+    linear-gradient(180deg, #fbfdff, #f3f8fd);
+  background-size: 26px 26px, 26px 26px, auto;
+  min-height: 430px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.viz-caption {
+  padding: 9px 16px;
+  border-top: 1px dashed var(--line);
+  font-size: 11.5px;
+  color: var(--muted);
+  background: var(--panel-2);
+}
+
+/* ---------- 右侧信息面板 ---------- */
+.viz-panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+  min-height: 430px;
+  position: sticky;
+  top: calc(var(--header-h) + 18px);
+}
+
+.panel-head {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+
+.panel-eyebrow {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--accent-2);
+  text-transform: uppercase;
+}
+
+.panel-title {
+  margin: 3px 0 2px;
+  font-size: 19px;
+  color: var(--text);
+}
+
+.panel-sub {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.panel-desc {
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.8;
+  margin: 10px 0 14px;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 8px 12px;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 12.5px;
+}
+
+.field:last-child {
+  border-bottom: none;
+}
+
+.field .k {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.field .v {
+  color: var(--text-2);
+  line-height: 1.7;
+}
+
+.field .v code,
+.tag {
+  display: inline-block;
+  padding: 1px 7px;
+  margin: 1px 3px 1px 0;
+  border-radius: 4px;
+  background: var(--panel-3);
+  border: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-2);
+}
+
+.tag--accent {
+  background: var(--accent-soft);
+  border-color: rgba(31, 111, 235, 0.28);
+  color: #1d4ed8;
+}
+
+.tag--cyan {
+  background: var(--cyan-soft);
+  border-color: rgba(14, 116, 144, 0.3);
+  color: #0e7490;
+}
+
+.rel-section-title {
+  margin: 14px 0 7px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-family: var(--mono);
+  text-transform: uppercase;
+}
+
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  height: 100%;
+  min-height: 360px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.placeholder svg {
+  width: 56px;
+  height: 56px;
+  stroke: var(--line-strong);
+}
+
+/* ---------- 图例 ---------- */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 9px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--panel-2);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text-2);
+}
+
+.legend-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid var(--line-strong);
+}
+
+/* ---------- 等轴测模型：零件交互 ---------- */
+.part {
+  cursor: pointer;
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.part polygon,
+.part rect {
+  stroke: rgba(21, 34, 56, 0.28);
+  stroke-width: 0.6;
+  transition: stroke 0.18s ease, stroke-width 0.18s ease, filter 0.18s ease;
+}
+
+.part:hover polygon {
+  stroke: var(--accent);
+  stroke-width: 1.4;
+}
+
+.part.is-active polygon {
+  stroke: #0e7490;
+  stroke-width: 2.2;
+  filter: drop-shadow(0 0 7px rgba(14, 116, 144, 0.5));
+}
+
+.part.is-related polygon {
+  stroke: var(--accent);
+  stroke-width: 1.7;
+  filter: drop-shadow(0 0 4px rgba(31, 111, 235, 0.35));
+}
+
+.has-selection .part:not(.is-active):not(.is-related) {
+  opacity: 0.36;
+}
+
+.part-label {
+  font-family: var(--font);
+  font-size: 9.5px;
+  fill: var(--text-2);
+  pointer-events: none;
+  text-anchor: middle;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.part:hover .part-label,
+.part.is-active .part-label,
+.part.is-related .part-label {
+  opacity: 1;
+  fill: var(--text);
+  font-weight: 600;
+}
+
+.iso-stage.is-exploded .part-label {
+  opacity: 0.85;
+}
+
+.assembly-new polygon {
+  stroke: var(--ok);
+  stroke-width: 1.6;
+}
+
+/* ---------- Section A 电气拓扑 ---------- */
+.e-node {
+  cursor: pointer;
+}
+
+.e-node .e-box {
+  fill: #fff;
+  stroke: var(--line-strong);
+  stroke-width: 1.2;
+  transition: fill 0.18s, stroke 0.18s, filter 0.18s;
+}
+
+.e-node:hover .e-box {
+  stroke: var(--accent);
+  fill: #f1f7ff;
+}
+
+.e-node.is-active .e-box {
+  fill: var(--cyan-soft);
+  stroke: #0e7490;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 6px rgba(14, 116, 144, 0.35));
+}
+
+.e-node .e-name {
+  fill: var(--text);
+  font-size: 12px;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.e-node .e-en {
+  fill: var(--muted);
+  font-size: 8.5px;
+  font-family: var(--mono);
+  text-anchor: middle;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+
+.e-node.is-dimmed {
+  opacity: 0.25;
+}
+
+.flow {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.6;
+}
+
+.flow--accent {
+  stroke: rgba(14, 116, 144, 0.55);
+  stroke-width: 2;
+}
+
+.flow-label {
+  fill: var(--muted);
+  font-size: 9.5px;
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+}
+
+.diag-title {
+  fill: var(--text-2);
+  font-size: 11px;
+  font-family: var(--mono);
+  letter-spacing: 0.12em;
+}
+
+/* ---------- Section C 装配控制 / 时间线 ---------- */
+.asm-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.asm-btn {
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 12.5px;
+  padding: 6px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.asm-btn:hover {
+  border-color: var(--accent-2);
+  color: var(--accent-2);
+}
+
+.asm-btn--primary {
+  background: linear-gradient(100deg, var(--accent), #0891b2);
+  border-color: transparent;
+  color: #fff;
+}
+
+.asm-btn--primary:hover {
+  filter: brightness(1.05);
+  color: #fff;
+}
+
+.asm-btn.is-active {
+  background: var(--cyan-soft);
+  border-color: rgba(14, 116, 144, 0.4);
+  color: #0e7490;
+}
+
+.asm-progress {
+  flex: 1;
+  min-width: 140px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--panel-3);
+  overflow: hidden;
+  margin-left: auto;
+}
+
+.asm-progress span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 0.3s ease;
+}
+
+.asm-timeline {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  counter-reset: step;
+}
+
+.asm-step {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel);
+  padding: 10px 10px 10px 38px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  min-height: 64px;
+}
+
+.asm-step::before {
+  counter-increment: step;
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 10px;
+  top: 11px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--panel-3);
+  border: 1px solid var(--line-strong);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.asm-step:hover {
+  border-color: var(--accent-2);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.asm-step.is-active {
+  background: var(--cyan-soft);
+  border-color: rgba(14, 116, 144, 0.45);
+}
+
+.asm-step.is-active::before {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  color: #fff;
+}
+
+.asm-step-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.asm-step-sub {
+  font-size: 10.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ---------- Section D BIM 流水线 ---------- */
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.pipe-node {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel);
+  padding: 12px 8px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.18s ease;
+}
+
+.pipe-node:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--line-strong);
+  font-size: 14px;
+  z-index: 1;
+}
+
+.pipe-node:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.pipe-node.is-active {
+  background: var(--accent-soft);
+  border-color: rgba(31, 111, 235, 0.45);
+}
+
+.pipe-node .pipe-idx {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent-2);
+  letter-spacing: 0.1em;
+}
+
+.pipe-node .pipe-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 3px;
+  line-height: 1.35;
+}
+
+.bim-detail {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  padding: 16px 18px;
+  margin-bottom: 26px;
+  box-shadow: var(--shadow);
+}
+
+.bim-detail h4 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.bim-detail .bim-en {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+.bim-detail p {
+  margin: 6px 0;
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.8;
+}
+
+.bim-detail .outputs {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ---------- 约束卡片 ---------- */
+.constraints-head {
+  margin: 8px 0 12px;
+}
+
+.sub-title {
+  font-size: 15px;
+  color: var(--text);
+  margin: 0 0 2px;
+}
+
+.constraint-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.con-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 14px;
+  transition: all 0.18s ease;
+}
+
+.con-card:hover {
+  border-color: var(--accent-2);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.con-card .con-idx {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.con-card h4 {
+  margin: 3px 0 6px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.con-card p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.75;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1080px) {
+  .viz-layout {
+    grid-template-columns: 1fr;
+  }
+  .viz-panel {
+    position: static;
+    min-height: auto;
+  }
+  .asm-timeline {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .pipeline {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .pipe-node:not(:last-child)::after {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .asm-timeline,
+  .pipeline {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .viz-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
