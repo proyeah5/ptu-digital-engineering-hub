@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIM 应用与工程成果交付 · PTU Digital Engineering Hub</title>
+  <meta name="description" content="BIM 在产品工程中的应用、建模标准、协调与优化、制造集成、工程交付物与能力图谱。">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body data-root="../" data-page="bim" data-breadcrumb="BIM 应用与工程成果交付">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div id="site-header"></div>
+
+  <div class="shell">
+    <aside class="page-sidebar" aria-label="本页目录">
+      <div class="side-card">
+        <div class="side-title">本页目录</div>
+        <ul class="side-nav">
+          <li><a class="side-link" href="#product-engineering">BIM 与产品工程</a></li>
+          <li><a class="side-link" href="#modeling">BIM 建模</a></li>
+          <li><a class="side-link" href="#coordination">协调与优化</a></li>
+          <li><a class="side-link" href="#manufacturing">与制造集成</a></li>
+          <li><a class="side-link" href="#deliverables">工程交付物</a></li>
+          <li><a class="side-link" href="#capability">能力图谱</a></li>
+        </ul>
+        <div class="side-meta">
+          相关模块
+          <a href="ptu-product.html#lifecycle">产品生命周期 →</a>
+          <a href="sheet-metal.html#problems">钣金工程问题 →</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="page-main" id="main">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="面包屑"></nav>
+
+      <header class="page-head">
+        <span class="eyebrow">MODULE 04 · BIM ENGINEERING</span>
+        <h1 class="page-title">BIM 应用与工程成果交付</h1>
+        <p class="page-lede">
+          BIM 不只是三维建模工具，而是承载工程信息、支撑空间协调与制造协同的工作方式。
+          本模块关注 BIM 如何贯穿 PTU 的产品设计、工程协调、制造与交付全过程。
+        </p>
+        <div class="page-tags">
+          <span class="badge badge--industry">行业通用知识</span>
+          <span class="badge badge--concept">流程为示意</span>
+          <span class="badge badge--verify">标准以项目 BEP 为准</span>
+        </div>
+      </header>
+
+      <!-- 8.1 -->
+      <section class="section" id="product-engineering" aria-labelledby="pe-title">
+        <div class="section-head">
+          <span class="section-index">8.1</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="pe-title">BIM 在产品工程中的作用</h2>
+            <p class="section-desc">BIM 将设备、结构、管线与工程信息组织在同一模型中，使设计决策可验证、可追溯、可交付。</p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="split">
+            <div class="split-copy">
+              <p class="lead">
+                在 PTU 产品工程中，BIM 的价值不在于“把图画成三维”，而在于把分散的设备参数、空间关系、
+                接口条件与制造要求组织成可查询的信息结构。
+              </p>
+              <p>
+                通过设备族、共享参数与明细表，模型可以输出设备清单、构件参数与空间校核结果；
+                通过协调模型，可以在制造前发现碰撞、净距不足与安装顺序问题。
+              </p>
+              <div class="chips">
+                <span class="chip chip--accent">信息组织</span>
+                <span class="chip">设备族开发</span>
+                <span class="chip">模型标准化</span>
+                <span class="chip">参数与属性</span>
+                <span class="chip">工程信息集成</span>
+              </div>
+            </div>
+            <div class="split-media">
+              <figure class="figure">
+                <div class="figure-media">
+                  <span class="figure-badge">BIM / 示意模型</span>
+                  <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=BIM%203D%20model%20of%20data%20center%20electrical%20room%2C%20detailed%20switchgear%2C%20cable%20trays%2C%20technical%20visualization%2C%20dark%20blue%20background%2C%20revit%20style%20render&image_size=landscape_16_9" alt="数据中心电气机房 BIM 三维模型示意渲染图" loading="lazy">
+                </div>
+                <figcaption>
+                  <span>电气机房 BIM 模型 · 示意渲染</span>
+                  <span class="fig-id">FIG. 8.1-A</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="subhead">CAD 图纸、Revit 模型与制造模型的关系</div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>表 8.1 三种模型形态的定位差异（概括）</caption>
+              <thead>
+                <tr><th>维度</th><th>CAD 图纸</th><th>Revit / BIM 模型</th><th>制造导向三维模型</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>主要用途</strong></td><td>设计表达、施工图与加工图表达。</td><td>信息模型、空间协调与工程统计。</td><td>拆图、展开、工艺与数控加工准备。</td></tr>
+                <tr><td><strong>信息形态</strong></td><td>线框、符号与文字标注。</td><td>构件对象 + 参数与属性。</td><td>实体 / 曲面 + 工艺与材料信息。</td></tr>
+                <tr><td><strong>几何精度</strong></td><td>表达级，依赖制图约定。</td><td>建模级，按 LOD 要求控制。</td><td>制造级，需满足加工公差。</td></tr>
+                <tr><td><strong>能否直接制造</strong></td><td>否，需工艺转化。</td><td>通常不能直接制造，需深化与转换。</td><td>经工艺处理后用于制造。</td></tr>
+                <tr><td><strong>典型输出</strong></td><td>平面、剖面、详图。</td><td>模型、图纸、明细表、报告。</td><td>展开图、BOM、NC 数据。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note note--info">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+            <div>三者不是替代关系，而是不同阶段、不同目的的工程表达。BIM 模型可以作为协调与信息载体，但制造数据仍需专门的制造软件与工艺处理。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8.2 -->
+      <section class="section" id="modeling" aria-labelledby="modeling-title">
+        <div class="section-head">
+          <span class="section-index">8.2</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="modeling-title">BIM 建模</h2>
+            <p class="section-desc">建模的核心是“建什么、建到多深、带什么信息”。模型应服务于具体工程用途，而不是追求无目的的精细。</p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="card-grid">
+            <article class="info-card">
+              <div class="card-index">MODEL SCOPE 01</div>
+              <h3>设备与构件</h3>
+              <p>设备族、舱体结构、门体、框架、安装梁与密封件，重点表达外形、接口与安装关系。</p>
+            </article>
+            <article class="info-card">
+              <div class="card-index">MODEL SCOPE 02</div>
+              <h3>系统与路由</h3>
+              <p>电缆桥架、母线槽、风管与水管，重点表达路径、标高、连接关系与净距。</p>
+            </article>
+            <article class="info-card">
+              <div class="card-index">MODEL SCOPE 03</div>
+              <h3>信息与标准</h3>
+              <p>参数化尺寸、共享参数、命名规则、模型层级与 LOD 要求，保证模型可读、可查、可交付。</p>
+            </article>
+          </div>
+
+          <div class="subhead">建模内容与信息要求</div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>表 8.2 常见 LOD 等级与建模深度示意</caption>
+              <thead>
+                <tr><th>LOD 等级</th><th>几何表达</th><th>信息深度</th><th>典型用途</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>LOD 100</strong></td><td>概念体量或占位体。</td><td>基本尺寸与位置。</td><td>方案比选、空间初步判断。</td></tr>
+                <tr><td><strong>LOD 200</strong></td><td>近似外形与主要接口。</td><td>设备类型与关键参数。</td><td>总体布置与容量分析。</td></tr>
+                <tr><td><strong>LOD 300</strong></td><td>准确外形、接口与安装位置。</td><td>设计参数与系统归属。</td><td>设计协调与图纸生成。</td></tr>
+                <tr><td><strong>LOD 350</strong></td><td>包含连接件与安装细节。</td><td>接口条件与连接信息。</td><td>多专业协调与净距分析。</td></tr>
+                <tr><td><strong>LOD 400</strong></td><td>制造与装配级细节。</td><td>制造、装配与检验信息。</td><td>工厂预制与安装指导。</td></tr>
+                <tr><td><strong>LOD 500</strong></td><td>竣工实际状态。</td><td>运维与资产信息。</td><td>运维交付与设施管理。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="subhead">命名、层级与参数</div>
+          <div class="card-grid card-grid--3">
+            <article class="info-card">
+              <h3>模型命名标准</h3>
+              <p>统一专业、系统、构件类型与位置的命名规则，避免同一构件出现多种叫法，便于筛选与统计。</p>
+            </article>
+            <article class="info-card">
+              <h3>模型层级结构</h3>
+              <p>按“项目—区域—系统—设备—子构件”组织层级，使模型结构对应工程结构。</p>
+            </article>
+            <article class="info-card">
+              <h3>共享参数</h3>
+              <p>用共享参数承载设备编号、规格、系统、安装位置等信息，支持明细表统计与数据交付。</p>
+            </article>
+          </div>
+
+          <div class="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/></svg>
+            <div>LOD 的具体定义在不同标准中存在差异，实际建模深度应以项目 BIM 执行计划（BEP）与信息交付要求为准。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8.3 -->
+      <section class="section" id="coordination" aria-labelledby="coord-title">
+        <div class="section-head">
+          <span class="section-index">8.3</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="coord-title">BIM 协调与工程优化</h2>
+            <p class="section-desc">协调的目标不是“消除所有碰撞”，而是在空间、技术、运维与成本约束下找到可实施的方案。</p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="card-grid card-grid--3">
+            <article class="info-card"><h3>设备布置与空间协调</h3><p>校核设备间距、通道宽度、门体开启与检修空间，避免“模型能放、现场不能修”。</p></article>
+            <article class="info-card"><h3>碰撞检测与净距分析</h3><p>识别硬碰撞与软碰撞，重点检查电缆桥架、母线槽、风管与结构构件之间的关系。</p></article>
+            <article class="info-card"><h3>管线综合优化</h3><p>协调标高与路由，满足弯曲半径、检修与防火封堵要求，减少交叉与翻弯。</p></article>
+            <article class="info-card"><h3>安装与运输空间</h3><p>检查设备就位路径、吊装空间与运输限界，验证安装顺序的可行性。</p></article>
+            <article class="info-card"><h3>装配顺序验证</h3><p>通过模型模拟装配过程，发现“装得进去但拆不出来”的空间问题。</p></article>
+            <article class="info-card"><h3>设计变更协调</h3><p>变更后同步更新模型，复查影响范围，避免局部修改引发新的冲突。</p></article>
+          </div>
+
+          <div class="subhead">协调工作流程</div>
+          <div class="process-strip">
+            <div class="process-step"><div class="process-seq">01</div><div class="process-name">发现问题</div><p class="process-desc">通过碰撞检测、净距分析与模型审查识别问题。</p></div>
+            <div class="process-step"><div class="process-seq">02</div><div class="process-name">分析原因</div><p class="process-desc">判断是布置、标高、接口还是设计条件导致。</p></div>
+            <div class="process-step"><div class="process-seq">03</div><div class="process-name">提出调整方案</div><p class="process-desc">给出可实施的调整建议与备选方案。</p></div>
+            <div class="process-step"><div class="process-seq">04</div><div class="process-name">检查空间与技术约束</div><p class="process-desc">复核净距、弯曲半径、荷载与工艺要求。</p></div>
+            <div class="process-step"><div class="process-seq">05</div><div class="process-name">优化模型</div><p class="process-desc">更新模型并记录变更，保持版本一致。</p></div>
+            <div class="process-step"><div class="process-seq">06</div><div class="process-name">输出协调成果</div><p class="process-desc">形成报告、图纸与问题闭环记录。</p></div>
+          </div>
+
+          <div class="split" style="margin-top:20px;">
+            <div class="split-media">
+              <div class="diagram-panel">
+                <div class="diagram-toolbar">
+                  <span class="dt-title">CLASH DETECTION / 平面示意</span>
+                  <span class="dt-hint">红点为冲突位置</span>
+                </div>
+                <svg viewBox="0 0 720 340" role="img" aria-label="机电管线碰撞检测平面示意图">
+                  <rect x="60" y="70" width="600" height="56" fill="rgba(129,140,248,0.12)" stroke="rgba(129,140,248,0.5)"></rect>
+                  <text x="72" y="102" fill="#4338ca" font-size="11">空调风管</text>
+
+                  <rect x="60" y="250" width="600" height="34" fill="rgba(45,212,191,0.1)" stroke="rgba(45,212,191,0.5)"></rect>
+                  <text x="72" y="272" fill="#0f766e" font-size="11">母线槽</text>
+
+                  <rect x="420" y="40" width="42" height="270" fill="rgba(47,143,255,0.12)" stroke="rgba(47,143,255,0.55)"></rect>
+                  <text x="441" y="52" text-anchor="middle" fill="#1d4ed8" font-size="10">桥架</text>
+
+                  <rect x="300" y="150" width="70" height="70" fill="#ffffff" stroke="rgba(100,120,150,0.5)"></rect>
+                  <text x="335" y="190" text-anchor="middle" fill="#3a4f6b" font-size="10">结构柱</text>
+
+                  <circle cx="441" cy="98" r="14" fill="none" stroke="#d92d20" stroke-width="2"></circle>
+                  <circle cx="441" cy="98" r="3" fill="#d92d20"></circle>
+                  <text x="462" y="94" fill="#b42318" font-size="10">碰撞 C-01</text>
+
+                  <circle cx="441" cy="267" r="14" fill="none" stroke="#d92d20" stroke-width="2"></circle>
+                  <circle cx="441" cy="267" r="3" fill="#d92d20"></circle>
+                  <text x="462" y="263" fill="#b42318" font-size="10">碰撞 C-02</text>
+
+                  <line x1="240" y1="150" x2="240" y2="174" stroke="rgba(100,120,150,0.5)" marker-end="url(#arrowClash)"></line>
+                  <text x="246" y="168" fill="#5f708a" font-size="9">净距核查</text>
+                  <defs>
+                    <marker id="arrowClash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                      <path d="M0 0 10 5 0 10z" fill="rgba(100,120,150,0.8)"></path>
+                    </marker>
+                  </defs>
+                </svg>
+                <div class="diagram-caption">
+                  <span>图 8.3-A 桥架 / 母线槽与风管的碰撞位置示意</span>
+                  <span>PLAN VIEW / SCHEMATIC</span>
+                </div>
+              </div>
+            </div>
+            <div class="split-copy">
+              <div class="subhead" style="margin-top:0;">协调示例：母线槽与结构梁冲突</div>
+              <p>
+                某预制舱内，母线槽按初版方案沿舱顶敷设，与结构梁底发生标高冲突。BIM 协调中发现该问题后，
+                先确认梁不可调整，再比较母线槽降标、改线与局部结构避让三种方案。
+              </p>
+              <ul>
+                <li><strong>发现问题：</strong>碰撞检测显示母线槽与梁底净距不足。</li>
+                <li><strong>分析原因：</strong>初版路由未考虑梁高与桥架叠层。</li>
+                <li><strong>调整方案：</strong>母线槽降标并调整支吊架间距。</li>
+                <li><strong>约束检查：</strong>复核弯曲半径、检修空间与门体开启。</li>
+                <li><strong>输出成果：</strong>更新模型、协调记录与安装图。</li>
+              </ul>
+              <div class="note" style="margin-bottom:0;">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/></svg>
+                <div>该示例为说明协调方法的虚构场景，不代表任何具体项目。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8.4 -->
+      <section class="section" id="manufacturing" aria-labelledby="mfg-title">
+        <div class="section-head">
+          <span class="section-index">8.4</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="mfg-title">BIM 与制造集成</h2>
+            <p class="section-desc">BIM 可以支撑拆图、BOM、装配信息与数字交付，但从模型到机床数据之间仍需要制造软件与工艺验证。</p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="split split--reverse">
+            <div class="split-copy">
+              <p class="lead">
+                模型中的构件信息可以用于生成 BOM、构件明细与装配说明，为工厂预制提供数据基础。
+              </p>
+              <p>
+                但标准 Revit 模型并不会自动生成可用于生产的钣金展开数据或数控机床文件。
+                实际流程通常需要将模型导入专门的制造软件，补充折弯、焊接、材料与工艺信息，
+                经过工艺审查后才能输出加工数据。
+              </p>
+              <div class="chips">
+                <span class="chip chip--accent">拆图深化</span>
+                <span class="chip">BOM 统计</span>
+                <span class="chip">装配信息</span>
+                <span class="chip">工厂预制</span>
+                <span class="chip">数字交付</span>
+              </div>
+            </div>
+            <div class="split-media">
+              <figure class="figure">
+                <div class="figure-media">
+                  <span class="figure-badge">BIM 协调 / 示意</span>
+                  <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=BIM%20coordination%20clash%20detection%20view%2C%20MEP%20ducts%20and%20cable%20trays%20intersecting%20inside%20electrical%20room%2C%20technical%203D%20visualization%2C%20dark%20blue&image_size=landscape_16_9" alt="机电管线碰撞检测的三维可视化示意" loading="lazy">
+                </div>
+                <figcaption>
+                  <span>机电管线碰撞检测 · 三维示意</span>
+                  <span class="fig-id">FIG. 8.4-A</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="subhead">从模型到制造的数据流</div>
+          <div class="process-strip">
+            <div class="process-step"><div class="process-seq">01</div><div class="process-name">BIM 模型</div><p class="process-desc">提供构件几何、参数与系统信息。</p></div>
+            <div class="process-step"><div class="process-seq">02</div><div class="process-name">模型深化 / 拆图</div><p class="process-desc">按制造要求拆分构件，补充节点与接口。</p></div>
+            <div class="process-step"><div class="process-seq">03</div><div class="process-name">工艺信息</div><p class="process-desc">确定材料、折弯、焊接与表面处理要求。</p></div>
+            <div class="process-step"><div class="process-seq">04</div><div class="process-name">制造软件 / CAM</div><p class="process-desc">生成展开、套料与加工路径。</p></div>
+            <div class="process-step"><div class="process-seq">05</div><div class="process-name">NC 与加工</div><p class="process-desc">输出数控文件并完成下料与成形。</p></div>
+            <div class="process-step"><div class="process-seq">06</div><div class="process-name">检验与交付</div><p class="process-desc">质量检验、包装与数字交付包。</p></div>
+          </div>
+
+          <div class="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/></svg>
+            <div><strong>重要：</strong>不应将标准 Revit 模型表述为可直接生成生产级钣金数据或 NC 机床文件。制造数据需要专门的制造软件、模型转换、工艺信息与工程验证。</div>
+          </div>
+
+          <div class="subhead">BIM 可支撑的制造相关工作</div>
+          <ul class="checklist">
+            <li>钣金设计评审与结构接口核查</li>
+            <li>制造图纸准备与构件拆分</li>
+            <li>构件信息提取与 BOM 编制</li>
+            <li>装配顺序沟通与预装配验证</li>
+            <li>工厂预制与质量检验记录关联</li>
+            <li>数字交付包与运维信息移交</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 8.5 -->
+      <section class="section" id="deliverables" aria-labelledby="deliverables-title">
+        <div class="section-head">
+          <span class="section-index">8.5</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="deliverables-title">BIM 交付物</h2>
+            <p class="section-desc">交付物应按“用途—用户—来源—价值”组织，避免为了交付而交付。以下为四类常见成果。</p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="tabs" data-tabs>
+            <div class="tab-list" role="tablist" aria-label="交付物类别">
+              <button class="tab" type="button" role="tab" data-tab="model" aria-selected="true">模型交付物</button>
+              <button class="tab" type="button" role="tab" data-tab="drawing" aria-selected="false">图纸交付物</button>
+              <button class="tab" type="button" role="tab" data-tab="analysis" aria-selected="false">分析报告</button>
+              <button class="tab" type="button" role="tab" data-tab="info" aria-selected="false">制造与信息</button>
+            </div>
+
+            <div class="tab-panel" data-panel="model" role="tabpanel">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>交付物</th><th>用途</th><th>目标用户</th><th>信息来源</th><th>实践价值</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>总体 PTU 三维模型</strong></td><td>展示总体布置与空间关系。</td><td>设计、施工、业主。</td><td>设备与结构模型。</td><td>支撑方案评审与空间决策。</td></tr>
+                    <tr><td><strong>设备模型 / 族</strong></td><td>表达设备几何与参数。</td><td>电气、暖通、采购。</td><td>厂商资料与设计参数。</td><td>用于布置、净距与统计。</td></tr>
+                    <tr><td><strong>结构模型</strong></td><td>表达舱体、框架与承载结构。</td><td>结构、制造。</td><td>结构设计文件。</td><td>核查承载、开孔与接口。</td></tr>
+                    <tr><td><strong>电气系统模型</strong></td><td>表达桥架、母线槽与设备连接。</td><td>电气、施工。</td><td>系统图与路由设计。</td><td>支撑管线综合与安装。</td></tr>
+                    <tr><td><strong>协调 BIM 模型</strong></td><td>多专业整合后的模型。</td><td>BIM、项目管理。</td><td>各专业模型。</td><td>碰撞与净距分析的基础。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="tab-panel" data-panel="drawing" role="tabpanel" hidden>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>交付物</th><th>用途</th><th>目标用户</th><th>信息来源</th><th>实践价值</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>总平面布置图</strong></td><td>表达整体布置与定位。</td><td>施工、安装。</td><td>模型与设计条件。</td><td>指导现场就位与放线。</td></tr>
+                    <tr><td><strong>设备布置图</strong></td><td>表达设备位置与通道。</td><td>安装、运维。</td><td>模型。</td><td>保证操作与维护空间。</td></tr>
+                    <tr><td><strong>剖面图</strong></td><td>表达竖向关系与净高。</td><td>设计、施工。</td><td>模型。</td><td>检查层高与管线净空。</td></tr>
+                    <tr><td><strong>安装图</strong></td><td>表达安装接口与顺序。</td><td>工厂、现场。</td><td>模型与详图。</td><td>减少装配歧义。</td></tr>
+                    <tr><td><strong>接口图</strong></td><td>明确专业界面与责任边界。</td><td>各专业。</td><td>协调记录。</td><td>降低界面遗漏风险。</td></tr>
+                    <tr><td><strong>综合协调图</strong></td><td>表达综合管线排布。</td><td>施工。</td><td>协调模型。</td><td>减少现场碰撞与返工。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="tab-panel" data-panel="analysis" role="tabpanel" hidden>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>交付物</th><th>用途</th><th>目标用户</th><th>信息来源</th><th>实践价值</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>碰撞检测报告</strong></td><td>列出冲突位置与处理建议。</td><td>BIM、设计、施工。</td><td>协调模型。</td><td>推动问题闭环。</td></tr>
+                    <tr><td><strong>净距分析报告</strong></td><td>核查检修与安全距离。</td><td>设计、运维。</td><td>模型与规范要求。</td><td>避免“能装不能修”。</td></tr>
+                    <tr><td><strong>空间协调报告</strong></td><td>记录布置优化过程。</td><td>设计团队。</td><td>协调记录。</td><td>形成可追溯的决策依据。</td></tr>
+                    <tr><td><strong>设计评审记录</strong></td><td>记录问题、结论与责任人。</td><td>项目团队。</td><td>会议与模型。</td><td>保证问题不遗漏。</td></tr>
+                    <tr><td><strong>模型检查报告</strong></td><td>检查模型完整性与规范性。</td><td>BIM 团队。</td><td>检查规则。</td><td>保证模型可用与可交付。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="tab-panel" data-panel="info" role="tabpanel" hidden>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>交付物</th><th>用途</th><th>目标用户</th><th>信息来源</th><th>实践价值</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>BOM 清单</strong></td><td>物料种类、规格与数量。</td><td>采购、制造。</td><td>模型明细表。</td><td>支撑备料与成本核算。</td></tr>
+                    <tr><td><strong>构件明细表</strong></td><td>构件参数与数量统计。</td><td>制造、深化。</td><td>模型构件参数。</td><td>指导加工与排产。</td></tr>
+                    <tr><td><strong>设备参数表</strong></td><td>设备规格与运行参数。</td><td>采购、运维。</td><td>设备族参数。</td><td>形成资产信息基础。</td></tr>
+                    <tr><td><strong>模型属性表</strong></td><td>核查属性完整性。</td><td>BIM、运维。</td><td>共享参数。</td><td>保证信息可交付。</td></tr>
+                    <tr><td><strong>装配信息</strong></td><td>装配顺序与接口说明。</td><td>工厂装配。</td><td>模型与工艺文件。</td><td>减少装配错误。</td></tr>
+                    <tr><td><strong>数字交付包</strong></td><td>模型、图纸与文档的集合。</td><td>业主、运维。</td><td>全部交付成果。</td><td>支撑运维与后续改造。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="note note--info">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+            <div>交付物的格式、深度、命名与提交节点应由 BIM 执行计划与合同约定，本站清单仅作为组织思路。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8.6 -->
+      <section class="section" id="capability" aria-labelledby="cap-title">
+        <div class="section-head">
+          <span class="section-index">8.6</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="cap-title">综合 BIM 工程师能力图谱</h2>
+            <p class="section-desc">综合 BIM 工程师的核心不是软件操作，而是工程理解、空间判断与问题解决能力。</p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="cap-grid">
+            <article class="cap-card">
+              <h4>工程识图与建模</h4>
+              <div class="cap-en">DRAWING &amp; MODELING</div>
+              <ul>
+                <li>CAD 图纸识读</li>
+                <li>Revit 建模</li>
+                <li>BIM 标准</li>
+                <li>构件与族管理</li>
+              </ul>
+            </article>
+            <article class="cap-card">
+              <h4>空间与专业协调</h4>
+              <div class="cap-en">SPATIAL COORDINATION</div>
+              <ul>
+                <li>MEP 协调</li>
+                <li>空间优化</li>
+                <li>设备布置</li>
+                <li>净距与碰撞分析</li>
+              </ul>
+            </article>
+            <article class="cap-card">
+              <h4>参数化与数据管理</h4>
+              <div class="cap-en">PARAMETRIC &amp; DATA</div>
+              <ul>
+                <li>参数化建模</li>
+                <li>共享参数</li>
+                <li>明细表与统计</li>
+                <li>工程数据管理</li>
+              </ul>
+            </article>
+            <article class="cap-card">
+              <h4>工程问题解决与沟通</h4>
+              <div class="cap-en">ENGINEERING &amp; COMMUNICATION</div>
+              <ul>
+                <li>制造协调</li>
+                <li>技术沟通</li>
+                <li>方案比较</li>
+                <li>问题闭环</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="callout" style="margin-top:18px;">
+            <strong>能力本质：</strong>BIM 工程师需要理解电气、结构、暖通与制造的基本逻辑，才能判断模型中的空间关系是否合理；
+            需要用工程语言与各专业沟通，而不是只交付一个“看起来完整”的模型。
+          </div>
+
+          <div class="note" style="margin-top:16px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/></svg>
+            <div>能力图谱为知识组织用的框架，不代表任何认证或岗位资格要求。</div>
+          </div>
+        </div>
+      </section>
+
+      <nav class="page-pager" aria-label="模块翻页">
+        <a class="pager-link" href="sheet-metal.html">
+          <span class="pager-dir">← 上一模块</span>
+          <span class="pager-title">钣金工艺与制造工程</span>
+        </a>
+        <a class="pager-link pager-link--next" href="../index.html#knowledge-map">
+          <span class="pager-dir">回到全局 →</span>
+          <span class="pager-title">工程知识关联图</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/interactions.js"></script>
+  <script src="../js/diagrams.js"></script>
+  <script src="../js/search.js"></script>
+</body>
+</html>

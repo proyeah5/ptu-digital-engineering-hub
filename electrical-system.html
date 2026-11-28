@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据中心电气体系 · PTU Digital Engineering Hub</title>
+  <meta name="description" content="数据中心供电架构、主要电气设备、支撑系统、冗余可靠性与工程设计要点。">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body data-root="../" data-page="electrical" data-breadcrumb="数据中心电气体系">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div id="site-header"></div>
+
+  <div class="shell">
+    <aside class="page-sidebar" aria-label="本页目录">
+      <div class="side-card">
+        <div class="side-title">本页目录</div>
+        <ul class="side-nav">
+          <li><a class="side-link" href="#arch">供电架构</a></li>
+          <li><a class="side-link" href="#equipment">主要电气设备</a></li>
+          <li><a class="side-link" href="#supporting">支撑系统</a></li>
+          <li><a class="side-link" href="#redundancy">冗余与可靠性</a></li>
+          <li><a class="side-link" href="#design">工程设计要点</a></li>
+        </ul>
+        <div class="side-meta">
+          相关模块
+          <a href="ptu-product.html#architecture">PTU 产品五层架构 →</a>
+          <a href="bim-engineering.html#coordination">BIM 空间协调 →</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="page-main" id="main">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="面包屑"></nav>
+
+      <header class="page-head">
+        <span class="eyebrow">MODULE 01 · ELECTRICAL SYSTEMS</span>
+        <h1 class="page-title">数据中心电气体系</h1>
+        <p class="page-lede">
+          数据中心的电力系统是一条从市电引入到 IT 机柜的连续链路。理解每一级设备的功能、输入输出与工程约束，
+          是理解 PTU 预制电力模组配置逻辑的前提。
+        </p>
+        <div class="page-tags">
+          <span class="badge badge--industry">行业通用知识</span>
+          <span class="badge badge--concept">图示为示意</span>
+          <span class="badge badge--verify">参数需核对设计文件</span>
+        </div>
+      </header>
+
+      <!-- 5.1 供电架构 -->
+      <section class="section" id="arch" aria-labelledby="arch-title">
+        <div class="section-head">
+          <span class="section-index">5.1</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="arch-title">数据中心供电架构</h2>
+            <p class="section-desc">典型供电链路为：市电输入 → 高压配电 → 变压器 → 低压配电 → UPS 系统 → 电池储能 → 末端配电 → IT 设备机柜。</p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="split">
+            <div class="split-copy">
+              <p class="lead">
+                供电架构解决的核心问题是：把电网的高压电能安全、稳定、可分配地送到每一个机柜，
+                并在市电异常时维持关键负载的连续运行。
+              </p>
+              <p>
+                前段由市电、高压配电与变压器完成电能引入与电压变换；中段由低压配电与 UPS 完成分配与不间断保障；
+                后段由末端配电设备把电能送至机柜。电池系统作为 UPS 的储能环节，决定后备时间。
+              </p>
+              <p>
+                在实际项目中，电源路数、设备冗余方式与系统边界会随可用性等级、场地条件和业主要求而变化。
+                下图展示的是用于学习的通用链路，不代表某一具体项目的固定配置。
+              </p>
+            </div>
+            <div class="split-media">
+              <figure class="figure">
+                <div class="figure-media">
+                  <span class="figure-badge">实景参考</span>
+                  <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=data%20center%20electrical%20switchgear%20room%20with%20rows%20of%20low%20voltage%20distribution%20cabinets%2C%20blue%20indicator%20lights%2C%20overhead%20cable%20trays%2C%20industrial%20photography%2C%20wide%20angle&image_size=landscape_16_9" alt="数据中心低压配电室与成排开关柜的实景参考图" loading="lazy">
+                </div>
+                <figcaption>
+                  <span>数据中心低压配电室 · 成排开关柜与桥架</span>
+                  <span class="fig-id">FIG. 5.1-A</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="subhead">交互式供电链路图</div>
+
+          <div class="diagram-panel">
+            <div class="diagram-toolbar">
+              <span class="dt-title">POWER DISTRIBUTION CHAIN / 典型链路</span>
+              <span class="dt-hint">点击设备节点查看技术说明</span>
+            </div>
+
+            <svg id="power-diagram" viewBox="0 0 1060 430" role="group" aria-label="数据中心供电链路交互图">
+              <defs>
+                <marker id="arrowPower" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M0 0 10 5 0 10z" fill="rgba(100,120,150,0.7)"></path>
+                </marker>
+              </defs>
+
+              <!-- 第一行 -->
+              <g class="node" data-equip="mains" role="button" tabindex="0" aria-label="查看市电输入技术说明">
+                <rect class="node-box" x="40" y="70" width="200" height="72" rx="4"></rect>
+                <text x="140" y="100">市电输入</text>
+                <text class="node-sub" x="140" y="121">10kV / 35kV 外部电源</text>
+              </g>
+              <g class="node" data-equip="hv" role="button" tabindex="0" aria-label="查看高压配电柜技术说明">
+                <rect class="node-box" x="300" y="70" width="200" height="72" rx="4"></rect>
+                <text x="400" y="100">高压配电柜 / 环网柜</text>
+                <text class="node-sub" x="400" y="121">计量 · 保护 · 分配</text>
+              </g>
+              <g class="node" data-equip="transformer" role="button" tabindex="0" aria-label="查看变压器技术说明">
+                <rect class="node-box" x="560" y="70" width="200" height="72" rx="4"></rect>
+                <text x="660" y="100">变压器</text>
+                <text class="node-sub" x="660" y="121">10kV → 0.4kV</text>
+              </g>
+              <g class="node" data-equip="lv" role="button" tabindex="0" aria-label="查看低压配电柜技术说明">
+                <rect class="node-box" x="820" y="70" width="200" height="72" rx="4"></rect>
+                <text x="920" y="100">低压配电柜</text>
+                <text class="node-sub" x="920" y="121">0.4kV 分配与保护</text>
+              </g>
+
+              <!-- 第二行 -->
+              <g class="node" data-equip="rack" role="button" tabindex="0" aria-label="查看 IT 设备机柜技术说明">
+                <rect class="node-box" x="40" y="220" width="200" height="72" rx="4"></rect>
+                <text x="140" y="250">IT 设备机柜</text>
+                <text class="node-sub" x="140" y="271">最终负载</text>
+              </g>
+              <g class="node" data-equip="distribution" role="button" tabindex="0" aria-label="查看末端配电技术说明">
+                <rect class="node-box" x="300" y="220" width="200" height="72" rx="4"></rect>
+                <text x="400" y="250">末端配电（PDU / 母线槽）</text>
+                <text class="node-sub" x="400" y="271">列间分配与计量</text>
+              </g>
+              <g class="node" data-equip="ups" role="button" tabindex="0" aria-label="查看 UPS 技术说明">
+                <rect class="node-box" x="560" y="220" width="200" height="72" rx="4"></rect>
+                <text x="660" y="250">UPS 不间断电源</text>
+                <text class="node-sub" x="660" y="271">稳压 · 稳频 · 不间断</text>
+              </g>
+
+              <!-- 第三行 -->
+              <g class="node" data-equip="battery" role="button" tabindex="0" aria-label="查看电池系统技术说明">
+                <rect class="node-box" x="560" y="340" width="200" height="72" rx="4"></rect>
+                <text x="660" y="370">电池系统</text>
+                <text class="node-sub" x="660" y="391">后备时间 · BMS</text>
+              </g>
+
+              <!-- 连接线 -->
+              <line class="flow-line" x1="240" y1="106" x2="292" y2="106" marker-end="url(#arrowPower)"></line>
+              <line class="flow-line" x1="500" y1="106" x2="552" y2="106" marker-end="url(#arrowPower)"></line>
+              <line class="flow-line" x1="760" y1="106" x2="812" y2="106" marker-end="url(#arrowPower)"></line>
+              <polyline class="flow-line" points="920,142 920,186 660,186 660,212" marker-end="url(#arrowPower)"></polyline>
+              <line class="flow-line" x1="560" y1="256" x2="508" y2="256" marker-end="url(#arrowPower)"></line>
+              <line class="flow-line" x1="300" y1="256" x2="248" y2="256" marker-end="url(#arrowPower)"></line>
+              <line class="flow-line" x1="660" y1="292" x2="660" y2="332" marker-end="url(#arrowPower)" stroke-dasharray="4 4"></line>
+
+              <!-- 连接标注 -->
+              <text class="flow-label" x="266" y="98" text-anchor="middle">市电引入</text>
+              <text class="flow-label" x="526" y="98" text-anchor="middle">降压</text>
+              <text class="flow-label" x="786" y="98" text-anchor="middle">0.4kV</text>
+              <text class="flow-label" x="790" y="182" text-anchor="start">UPS 输入</text>
+              <text class="flow-label" x="534" y="248" text-anchor="middle">UPS 输出</text>
+              <text class="flow-label" x="274" y="248" text-anchor="middle">末端分配</text>
+              <text class="flow-label" x="672" y="318" text-anchor="start">直流母线（充 / 放电）</text>
+
+              <text class="diagram-note" x="40" y="30">说明：箭头表示正常工作状态下的电能流向；电池与 UPS 之间为直流连接。</text>
+            </svg>
+
+            <div class="diagram-caption">
+              <span>图 5.1-B 数据中心典型供电链路（学习用示意，非具体项目配置）</span>
+              <span>SCHEMATIC / INTERACTIVE</span>
+            </div>
+          </div>
+
+          <div class="detail-panel" id="equip-detail" aria-live="polite">
+            <div class="detail-empty">点击上方任一设备节点，查看其功能、参数与工程注意点。</div>
+          </div>
+
+          <div class="subhead">链路阶段与作用</div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>表 5.1 供电链路各阶段的主要作用</caption>
+              <thead>
+                <tr>
+                  <th>阶段</th>
+                  <th>主要作用</th>
+                  <th>关键关注</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>市电输入</strong></td><td>从城市电网引入中压电源，提供能量来源。</td><td>电源路数、进线容量、路径独立性。</td></tr>
+                <tr><td><strong>高压配电</strong></td><td>计量、保护、分配与故障隔离。</td><td>继电保护配置、五防联锁、操作空间。</td></tr>
+                <tr><td><strong>变压器</strong></td><td>将中压降至 0.4kV 低压。</td><td>容量、散热、承重、运输。</td></tr>
+                <tr><td><strong>低压配电</strong></td><td>向 UPS、空调与末端回路分配电能。</td><td>断路器配合、母联逻辑、通道空间。</td></tr>
+                <tr><td><strong>UPS 系统</strong></td><td>提供不间断、稳压稳频的电力保障。</td><td>容量、效率、旁路、并机与散热。</td></tr>
+                <tr><td><strong>电池储能</strong></td><td>在市电异常时提供后备时间。</td><td>后备时间、消防、温控、承重。</td></tr>
+                <tr><td><strong>末端配电</strong></td><td>把电能分配至机房列间与机柜。</td><td>路由标高、插接箱、接地与监测。</td></tr>
+                <tr><td><strong>IT 机柜</strong></td><td>承载最终负载并消耗电能。</td><td>功率密度、双路供电、冷热通道。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.2 主要电气设备 -->
+      <section class="section" id="equipment" aria-labelledby="equipment-title">
+        <div class="section-head">
+          <span class="section-index">5.2</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="equipment-title">主要电气设备</h2>
+            <p class="section-desc">以下六类设备构成供电链路的主体。每类设备均从定义、原理、组成、功能、安装、维护与 BIM 表达七个方面展开。</p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="split split--reverse">
+            <div class="split-copy">
+              <p class="lead">
+                设备理解不能停留在名称和外形。工程师需要知道它为什么存在、输入什么、输出什么、占据多少空间、
+                又如何与相邻设备形成接口。
+              </p>
+              <p>
+                右侧照片为 UPS 与电池机柜的工业场景参考。实际设备的外形、尺寸与接口因厂商和容量等级差异较大，
+                建模与设计时应以设备资料为准，而不是直接套用示意模型。
+              </p>
+              <div class="chips">
+                <span class="chip chip--accent">中压</span>
+                <span class="chip">变压</span>
+                <span class="chip">低压</span>
+                <span class="chip">不间断</span>
+                <span class="chip">储能</span>
+                <span class="chip">末端</span>
+              </div>
+            </div>
+            <div class="split-media">
+              <figure class="figure figure--tall">
+                <div class="figure-media">
+                  <span class="figure-badge">实景参考</span>
+                  <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=uninterruptible%20power%20supply%20UPS%20cabinets%20and%20lithium%20battery%20racks%20in%20data%20center%20power%20room%2C%20industrial%20photography%2C%20blue%20accents&image_size=landscape_4_3" alt="UPS 机柜与锂电池架在数据中心电力室的实景参考图" loading="lazy">
+                </div>
+                <figcaption>
+                  <span>UPS 与电池机柜 · 场景参考</span>
+                  <span class="fig-id">FIG. 5.2-A</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="subhead">六类核心设备</div>
+          <div class="accordion">
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-idx">01</span>
+                <span class="acc-title">高压配电柜 / 环网柜</span>
+                <span class="acc-meta">中压 · 10kV / 35kV</span>
+                <span class="acc-sign" aria-hidden="true"></span>
+              </button>
+              <div class="acc-body">
+                <div class="acc-inner">
+                  <div class="acc-content">
+                    <div class="field-grid">
+                      <dl class="field"><dt>设备定义</dt><dd>用于中压电能接受、分配与保护的成套开关设备；环网柜以环网供电方式提升供电灵活性与可扩展性。</dd></dl>
+                      <dl class="field"><dt>工作原理</dt><dd>通过断路器或负荷开关接通与分断电路，互感器采集电流电压，继电保护在故障时快速切除故障回路。</dd></dl>
+                      <dl class="field"><dt>主要组成</dt><dd>母线、断路器或负荷开关、电流 / 电压互感器、避雷器、保护与计量装置、柜体与联锁机构。</dd></dl>
+                      <dl class="field"><dt>电气功能</dt><dd>电能接受、计量、保护、分配与检修隔离。</dd></dl>
+                      <dl class="field"><dt>安装要求</dt><dd>独立高压配电室、基础槽钢、电缆沟或桥架、通风与消防设施，并满足“五防”联锁要求。</dd></dl>
+                      <dl class="field"><dt>空间与维护</dt><dd>柜前操作通道、柜后检修空间、电缆终端操作空间，以及绝缘工具与备件存放空间。</dd></dl>
+                      <dl class="field"><dt>BIM 建模考虑</dt><dd>柜体尺寸与排列、进出线方向、通道净距、接地与基础、与土建墙体和沟槽的接口关系。</dd></dl>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-idx">02</span>
+                <span class="acc-title">变压器</span>
+                <span class="acc-meta">降压 · 10kV / 0.4kV</span>
+                <span class="acc-sign" aria-hidden="true"></span>
+              </button>
+              <div class="acc-body">
+                <div class="acc-inner">
+                  <div class="acc-content">
+                    <div class="field-grid">
+                      <dl class="field"><dt>设备定义</dt><dd>利用电磁感应原理改变交流电压幅值的静止电气设备，常见干式与油浸两种形式。</dd></dl>
+                      <dl class="field"><dt>工作原理</dt><dd>一次侧交流电流产生交变磁通，二次侧绕组感应出电动势，通过匝数比实现电压变换。</dd></dl>
+                      <dl class="field"><dt>主要组成</dt><dd>铁芯、绕组、绝缘系统、冷却与温控装置、保护装置及外壳或防护罩。</dd></dl>
+                      <dl class="field"><dt>电气功能</dt><dd>将中压降至 0.4kV，为低压配电与 UPS 提供电源。</dd></dl>
+                      <dl class="field"><dt>安装要求</dt><dd>变压器室或舱内独立空间，满足通风散热、防火、降噪与楼面承重；油浸式还需考虑油坑与消防。</dd></dl>
+                      <dl class="field"><dt>空间与维护</dt><dd>设备检修与搬运空间、散热距离、防护围栏，以及温控与风机维护通道。</dd></dl>
+                      <dl class="field"><dt>BIM 建模考虑</dt><dd>外形尺寸与重量、发热量、通风口位置、搬运与吊装路径、防护设施及基础荷载。</dd></dl>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-idx">03</span>
+                <span class="acc-title">低压配电柜</span>
+                <span class="acc-meta">0.4kV · 分配与保护</span>
+                <span class="acc-sign" aria-hidden="true"></span>
+              </button>
+              <div class="acc-body">
+                <div class="acc-inner">
+                  <div class="acc-content">
+                    <div class="field-grid">
+                      <dl class="field"><dt>设备定义</dt><dd>用于 0.4kV 系统电能分配、保护、计量与控制的成套低压开关设备。</dd></dl>
+                      <dl class="field"><dt>工作原理</dt><dd>通过进线、母联与馈线断路器实现回路通断与故障保护，母排完成电能在各回路之间的分配。</dd></dl>
+                      <dl class="field"><dt>主要组成</dt><dd>进线柜、母联柜、馈线柜、补偿柜（如设置）、母排、断路器、仪表与监控模块。</dd></dl>
+                      <dl class="field"><dt>电气功能</dt><dd>向 UPS、空调、照明与末端配电回路分配电能，并提供过载与短路保护。</dd></dl>
+                      <dl class="field"><dt>安装要求</dt><dd>低压配电间或电气舱内，柜体排列整齐，进出线通过电缆沟或上走桥架，环境通风良好。</dd></dl>
+                      <dl class="field"><dt>空间与维护</dt><dd>柜前操作通道、柜后检修空间、母联操作空间，以及备用柜位的扩容预留。</dd></dl>
+                      <dl class="field"><dt>BIM 建模考虑</dt><dd>柜体排列与尺寸、桥架接口、母排走向、检修空间、接地干线及与土建基础的关系。</dd></dl>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-idx">04</span>
+                <span class="acc-title">UPS 不间断电源</span>
+                <span class="acc-meta">核心 · 连续供电</span>
+                <span class="acc-sign" aria-hidden="true"></span>
+              </button>
+              <div class="acc-body">
+                <div class="acc-inner">
+                  <div class="acc-content">
+                    <div class="field-grid">
+                      <dl class="field"><dt>设备定义</dt><dd>由变流器、储能装置与开关组合而成、在市电异常时仍能维持负载供电的电源装置。</dd></dl>
+                      <dl class="field"><dt>工作原理</dt><dd>双变换在线式 UPS 先将交流整流为直流，再逆变为交流输出；市电异常时由电池经逆变器供电，内部故障时切换至旁路。</dd></dl>
+                      <dl class="field"><dt>主要组成</dt><dd>整流器、逆变器、静态开关、手动旁路、电池接口、控制与监控单元。</dd></dl>
+                      <dl class="field"><dt>电气功能</dt><dd>不间断供电、稳压稳频、隔离电网扰动，提高供电质量。</dd></dl>
+                      <dl class="field"><dt>安装要求</dt><dd>UPS 室或电气舱内独立布置，满足散热、承重与维护通道要求，电池连接路径短而清晰。</dd></dl>
+                      <dl class="field"><dt>空间与维护</dt><dd>柜前操作与柜后维护空间、并机扩容位置、电池更换与直流开关操作空间。</dd></dl>
+                      <dl class="field"><dt>BIM 建模考虑</dt><dd>设备尺寸与重量、发热量、维护空间、进出线接口、并机关系与监控点位。</dd></dl>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-idx">05</span>
+                <span class="acc-title">电池系统</span>
+                <span class="acc-meta">储能 · 后备时间</span>
+                <span class="acc-sign" aria-hidden="true"></span>
+              </button>
+              <div class="acc-body">
+                <div class="acc-inner">
+                  <div class="acc-content">
+                    <div class="field-grid">
+                      <dl class="field"><dt>设备定义</dt><dd>由电池单体、模组、电池架、BMS 与保护装置组成的储能系统，为 UPS 提供后备能量。</dd></dl>
+                      <dl class="field"><dt>工作原理</dt><dd>正常运行时由 UPS 对电池充电；市电中断时电池放电，经 UPS 逆变器向负载供电。</dd></dl>
+                      <dl class="field"><dt>主要组成</dt><dd>电池模组、电池架、BMS、直流断路器与熔断器、连接铜排或电缆、消防与温控设施。</dd></dl>
+                      <dl class="field"><dt>电气功能</dt><dd>提供后备时间，支撑市电切换、发电机启动或安全停机。</dd></dl>
+                      <dl class="field"><dt>安装要求</dt><dd>电池室或电池舱，控制环境温度，配置消防与防爆措施，电池架与楼面满足承重要求。</dd></dl>
+                      <dl class="field"><dt>空间与维护</dt><dd>电池架间距、维护与更换通道、运输路径，以及直流电缆的检修空间。</dd></dl>
+                      <dl class="field"><dt>BIM 建模考虑</dt><dd>电池架布置、直流路径、消防设施点位、承重信息、更换空间与设备参数。</dd></dl>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-idx">06</span>
+                <span class="acc-title">末端配电设备（PDU / 母线槽）</span>
+                <span class="acc-meta">末端 · 机柜接口</span>
+                <span class="acc-sign" aria-hidden="true"></span>
+              </button>
+              <div class="acc-body">
+                <div class="acc-inner">
+                  <div class="acc-content">
+                    <div class="field-grid">
+                      <dl class="field"><dt>设备定义</dt><dd>将 UPS 输出分配至机房列间与机柜的末端配电设备，包括列头柜、母线槽与机柜 PDU。</dd></dl>
+                      <dl class="field"><dt>工作原理</dt><dd>通过母线槽或电缆把电能送至列间，插接箱取电后经断路器分配至各机柜 PDU，并完成计量与监测。</dd></dl>
+                      <dl class="field"><dt>主要组成</dt><dd>母线槽与插接箱、列头柜、机柜 PDU、断路器、计量与监测模块。</dd></dl>
+                      <dl class="field"><dt>电气功能</dt><dd>末端电能分配、过载保护、计量与灵活扩容。</dd></dl>
+                      <dl class="field"><dt>安装要求</dt><dd>机房列间上方或地板下敷设，与桥架、空调与消防管线协调标高与路由。</dd></dl>
+                      <dl class="field"><dt>空间与维护</dt><dd>母线槽检修空间、插接箱操作空间、机柜后部接线空间。</dd></dl>
+                      <dl class="field"><dt>BIM 建模考虑</dt><dd>母线槽路由与标高、插接箱位置、桥架交叉、机柜接口一致性、监测点位与接地。</dd></dl>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.3 支撑系统 -->
+      <section class="section" id="supporting" aria-labelledby="supporting-title">
+        <div class="section-head">
+          <span class="section-index">5.3</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="supporting-title">支撑系统</h2>
+            <p class="section-desc">电气基础设施并非孤立运行，暖通、消防、安防、接地与监控共同构成其运行环境与安全保障。</p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="card-grid">
+            <article class="info-card">
+              <div class="card-index">SUPPORT 01</div>
+              <h3>HVAC 暖通空调系统</h3>
+              <p>控制机房与电气房间的温湿度，带走设备散热，维持设备允许的运行环境。</p>
+              <ul>
+                <li>关注设备发热量与气流组织</li>
+                <li>协调风管路由与结构开孔</li>
+                <li>预留过滤与检修空间</li>
+              </ul>
+            </article>
+            <article class="info-card">
+              <div class="card-index">SUPPORT 02</div>
+              <h3>消防系统</h3>
+              <p>通过火灾探测、灭火与联动控制，降低电气火灾风险并保障人员安全。</p>
+              <ul>
+                <li>探测器覆盖与点位布置</li>
+                <li>灭火方式与设备兼容性</li>
+                <li>防火封堵与分区</li>
+              </ul>
+            </article>
+            <article class="info-card">
+              <div class="card-index">SUPPORT 03</div>
+              <h3>安防系统</h3>
+              <p>通过门禁、视频监控与入侵报警，控制人员进出并记录关键区域状态。</p>
+              <ul>
+                <li>门禁与消防联动</li>
+                <li>摄像机覆盖与遮挡</li>
+                <li>与运维流程衔接</li>
+              </ul>
+            </article>
+            <article class="info-card">
+              <div class="card-index">SUPPORT 04</div>
+              <h3>接地与等电位系统</h3>
+              <p>为设备与人员提供安全接地路径，降低触电与雷击风险，保证信号与电气连续性。</p>
+              <ul>
+                <li>接地干线与端子布置</li>
+                <li>钣金件跨接与连续性</li>
+                <li>接地电阻测试</li>
+              </ul>
+            </article>
+            <article class="info-card">
+              <div class="card-index">SUPPORT 05</div>
+              <h3>电力监控与智能管理</h3>
+              <p>采集电压、电流、功率、温度与告警信息，支撑运行监视、能效分析与故障定位。</p>
+              <ul>
+                <li>监测点位与通信接口</li>
+                <li>告警分级与联动</li>
+                <li>数据与运维平台对接</li>
+              </ul>
+            </article>
+            <article class="info-card">
+              <div class="card-index">SUPPORT 06</div>
+              <h3>系统协同关系</h3>
+              <p>支撑系统与电气系统共享空间与路径，任何专业调整都可能影响其他专业的净距与接口。</p>
+              <ul>
+                <li>统一坐标与标高基准</li>
+                <li>接口条件前置确认</li>
+                <li>通过模型进行协调</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.4 冗余与可靠性 -->
+      <section class="section" id="redundancy" aria-labelledby="redundancy-title">
+        <div class="section-head">
+          <span class="section-index">5.4</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="redundancy-title">冗余与可靠性</h2>
+            <p class="section-desc">冗余通过增加备用容量或独立路径提升供电连续性。常见概念包括 N、N+1、2N 与 A/B 双路供电。</p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="red-grid">
+            <article class="red-card">
+              <div class="red-card-head"><h3>N</h3><span>基本配置</span></div>
+              <p>满足负载需求的最小配置，无额外冗余。任一单元故障都可能影响负载。</p>
+              <svg viewBox="0 0 260 96" role="img" aria-label="N 系统单路配置示意图">
+                <defs>
+                  <marker id="arrowR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M0 0 10 5 0 10z" fill="rgba(100,120,150,0.75)"></path>
+                  </marker>
+                  <marker id="arrowR2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M0 0 10 5 0 10z" fill="rgba(180,130,30,0.8)"></path>
+                  </marker>
+                </defs>
+                <rect x="8" y="33" width="50" height="30" rx="3" fill="#ffffff" stroke="rgba(100,120,150,0.45)"></rect>
+                <text x="33" y="52" text-anchor="middle" fill="#3a4f6b" font-size="10">市电</text>
+                <rect x="92" y="33" width="76" height="30" rx="3" fill="#ffffff" stroke="rgba(100,120,150,0.45)"></rect>
+                <text x="130" y="52" text-anchor="middle" fill="#3a4f6b" font-size="10">N 单元</text>
+                <rect x="202" y="33" width="50" height="30" rx="3" fill="#ffffff" stroke="rgba(100,120,150,0.45)"></rect>
+                <text x="227" y="52" text-anchor="middle" fill="#3a4f6b" font-size="10">负载</text>
+                <line x1="58" y1="48" x2="86" y2="48" stroke="rgba(100,120,150,0.5)" marker-end="url(#arrowR)"></line>
+                <line x1="168" y1="48" x2="196" y2="48" stroke="rgba(100,120,150,0.5)" marker-end="url(#arrowR)"></line>
+              </svg>
+            </article>
+
+            <article class="red-card">
+              <div class="red-card-head"><h3>N+1</h3><span>单元冗余</span></div>
+              <p>在 N 的基础上增加一个冗余单元，任一单元故障时其余单元仍可承担负载。</p>
+              <svg viewBox="0 0 260 96" role="img" aria-label="N+1 冗余配置示意图">
+                <rect x="8" y="33" width="48" height="30" rx="3" fill="#ffffff" stroke="rgba(100,120,150,0.45)"></rect>
+                <text x="32" y="52" text-anchor="middle" fill="#3a4f6b" font-size="10">市电</text>
+                <rect x="90" y="10" width="72" height="26" rx="3" fill="#ffffff" stroke="rgba(8,145,178,0.5)"></rect>
+                <text x="126" y="27" text-anchor="middle" fill="#3a4f6b" font-size="10">N</text>
+                <rect x="90" y="60" width="72" height="26" rx="3" fill="#ffffff" stroke="rgba(180,130,30,0.55)" stroke-dasharray="3 3"></rect>
+                <text x="126" y="77" text-anchor="middle" fill="#a16207" font-size="10">+1 冗余</text>
+                <rect x="200" y="33" width="52" height="30" rx="3" fill="#ffffff" stroke="rgba(100,120,150,0.45)"></rect>
+                <text x="226" y="52" text-anchor="middle" fill="#3a4f6b" font-size="10">负载</text>
+                <polyline points="56,48 70,48 70,23 84,23" fill="none" stroke="rgba(100,120,150,0.5)" marker-end="url(#arrowR)"></polyline>
+                <polyline points="56,48 70,48 70,73 84,73" fill="none" stroke="rgba(180,130,30,0.55)" stroke-dasharray="3 3" marker-end="url(#arrowR2)"></polyline>
+                <polyline points="162,23 182,23 182,48 194,48" fill="none" stroke="rgba(100,120,150,0.5)" marker-end="url(#arrowR)"></polyline>
+                <polyline points="162,73 182,73 182,48 194,48" fill="none" stroke="rgba(180,130,30,0.55)" stroke-dasharray="3 3"></polyline>
+              </svg>
+            </article>
+
+            <article class="red-card">
+              <div class="red-card-head"><h3>2N</h3><span>系统冗余</span></div>
+              <p>配置两套完整、相互独立的供电系统，任一系统退出时另一套可承担全部负载。</p>
+              <svg viewBox="0 0 260 96" role="img" aria-label="2N 双系统冗余配置示意图">
+                <rect x="8" y="8" width="46" height="26" rx="3" fill="#ffffff" stroke="rgba(47,143,255,0.5)"></rect>
+                <text x="31" y="25" text-anchor="middle" fill="#3a4f6b" font-size="9.5">系统 A</text>
+                <rect x="70" y="8" width="78" height="26" rx="3" fill="#ffffff" stroke="rgba(47,143,255,0.4)"></rect>
+                <text x="109" y="25" text-anchor="middle" fill="#3a4f6b" font-size="9.5">A 路 UPS</text>
+                <rect x="164" y="8" width="88" height="26" rx="3" fill="#ffffff" stroke="rgba(47,143,255,0.4)"></rect>
+                <text x="208" y="25" text-anchor="middle" fill="#3a4f6b" font-size="9.5">负载 A 路</text>
+                <rect x="8" y="62" width="46" height="26" rx="3" fill="#ffffff" stroke="rgba(8,145,178,0.55)"></rect>
+                <text x="31" y="79" text-anchor="middle" fill="#3a4f6b" font-size="9.5">系统 B</text>
+                <rect x="70" y="62" width="78" height="26" rx="3" fill="#ffffff" stroke="rgba(8,145,178,0.5)"></rect>
+                <text x="109" y="79" text-anchor="middle" fill="#3a4f6b" font-size="9.5">B 路 UPS</text>
+                <rect x="164" y="62" width="88" height="26" rx="3" fill="#ffffff" stroke="rgba(8,145,178,0.5)"></rect>
+                <text x="208" y="79" text-anchor="middle" fill="#3a4f6b" font-size="9.5">负载 B 路</text>
+                <line x1="54" y1="21" x2="64" y2="21" stroke="rgba(100,120,150,0.5)" marker-end="url(#arrowR)"></line>
+                <line x1="148" y1="21" x2="158" y2="21" stroke="rgba(100,120,150,0.5)" marker-end="url(#arrowR)"></line>
+                <line x1="54" y1="75" x2="64" y2="75" stroke="rgba(100,120,150,0.5)" marker-end="url(#arrowR)"></line>
+                <line x1="148" y1="75" x2="158" y2="75" stroke="rgba(100,120,150,0.5)" marker-end="url(#arrowR)"></line>
+              </svg>
+            </article>
+
+            <article class="red-card">
+              <div class="red-card-head"><h3>A / B 双路</h3><span>负载双路供电</span></div>
+              <p>负载同时接入两条独立电源路径，单路故障时由另一路继续供电。路径独立性是关键。</p>
+              <svg viewBox="0 0 260 96" role="img" aria-label="A/B 双路供电示意图">
+                <rect x="6" y="8" width="48" height="24" rx="3" fill="#ffffff" stroke="rgba(47,143,255,0.45)"></rect>
+                <text x="30" y="24" text-anchor="middle" fill="#3a4f6b" font-size="9.5">A 路电源</text>
+                <rect x="6" y="64" width="48" height="24" rx="3" fill="#ffffff" stroke="rgba(8,145,178,0.5)"></rect>
+                <text x="30" y="80" text-anchor="middle" fill="#3a4f6b" font-size="9.5">B 路电源</text>
+                <rect x="80" y="8" width="62" height="24" rx="3" fill="#ffffff" stroke="rgba(100,120,150,0.4)"></rect>
+                <text x="111" y="24" text-anchor="middle" fill="#3a4f6b" font-size="9.5">A 路 PDU</text>
+                <rect x="80" y="64" width="62" height="24" rx="3" fill="#ffffff" stroke="rgba(100,120,150,0.4)"></rect>
+                <text x="111" y="80" text-anchor="middle" fill="#3a4f6b" font-size="9.5">B 路 PDU</text>
+                <rect x="170" y="34" width="80" height="30" rx="3" fill="#ffffff" stroke="rgba(8,145,178,0.55)"></rect>
+                <text x="210" y="53" text-anchor="middle" fill="#0e7490" font-size="10">双路输入机柜</text>
+                <line x1="54" y1="20" x2="74" y2="20" stroke="rgba(100,120,150,0.5)" marker-end="url(#arrowR)"></line>
+                <line x1="54" y1="76" x2="74" y2="76" stroke="rgba(100,120,150,0.5)" marker-end="url(#arrowR)"></line>
+                <polyline points="142,20 156,20 156,44 164,44" fill="none" stroke="rgba(100,120,150,0.5)" marker-end="url(#arrowR)"></polyline>
+                <polyline points="142,76 156,76 156,54 164,54" fill="none" stroke="rgba(100,120,150,0.5)" marker-end="url(#arrowR)"></polyline>
+              </svg>
+            </article>
+          </div>
+
+          <div class="table-wrap" style="margin-top:16px;">
+            <table class="data-table">
+              <caption>表 5.4 常见冗余方案对比（示意性总结）</caption>
+              <thead>
+                <tr><th>方案</th><th>基本含义</th><th>可靠性</th><th>投资 / 占地</th><th>主要关注点</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>N</strong></td><td>满足负载的最小配置，无备用单元。</td><td>基准水平</td><td>较低</td><td>适用于非关键负载或预算受限场景。</td></tr>
+                <tr><td><strong>N+1</strong></td><td>增加一个冗余单元，故障时可切换。</td><td>较高</td><td>中等</td><td>需核算单单元故障后剩余容量是否满足负载。</td></tr>
+                <tr><td><strong>2N</strong></td><td>两套完整独立系统互为备用。</td><td>高</td><td>较高</td><td>强调系统间的物理与电气独立性。</td></tr>
+                <tr><td><strong>A/B 双路</strong></td><td>负载双路接入独立电源路径。</td><td>取决于上游系统</td><td>与配电层级相关</td><td>末端切换逻辑、路径独立性与维护安全。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/></svg>
+            <div><strong>说明：</strong>冗余方案需结合可用性目标、负载特性、投资与运维能力综合确定。本页不将任何冗余配置表述为 PTU 产品的强制或默认配置。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.5 工程设计要点 -->
+      <section class="section" id="design" aria-labelledby="design-title">
+        <div class="section-head">
+          <span class="section-index">5.5</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="design-title">工程设计要点</h2>
+            <p class="section-desc">电气设计最终要落到空间、路径、荷载与运维可行性上。以下维度需要在方案阶段同步考虑。</p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>表 5.5 电气工程设计要点与 BIM 表达</caption>
+              <thead>
+                <tr><th>设计维度</th><th>关键工程问题</th><th>BIM / 模型表达</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>容量与负载匹配</strong></td><td>设备额定容量、计算负载、同时系数与预留容量是否匹配。</td><td>设备参数、负荷表、容量校核记录。</td></tr>
+                <tr><td><strong>电气净距</strong></td><td>带电体之间、设备与墙体之间的安全距离与绝缘要求。</td><td>柜体尺寸、通道净距、净距标注。</td></tr>
+                <tr><td><strong>维护空间</strong></td><td>柜前操作、柜后检修、设备抽出与更换空间是否足够。</td><td>检修空间体量、门体开启范围。</td></tr>
+                <tr><td><strong>电缆与桥架</strong></td><td>路由、弯曲半径、分层布置、交叉与防火封堵。</td><td>桥架路径、标高、交叉点与封堵位置。</td></tr>
+                <tr><td><strong>散热与通风</strong></td><td>设备发热量、舱内温度、气流组织与通风口位置。</td><td>设备发热量、风管与风口、温度监测点位。</td></tr>
+                <tr><td><strong>消防安全</strong></td><td>探测覆盖、灭火方式、防火分区与穿墙封堵。</td><td>消防点位、封堵构件、疏散路径。</td></tr>
+                <tr><td><strong>接地与等电位</strong></td><td>接地干线、设备外壳跨接、接地电阻与测试点。</td><td>接地路径、端子位置、跨接线。</td></tr>
+                <tr><td><strong>运输与安装</strong></td><td>运输限界、吊点、设备就位路径与安装顺序。</td><td>吊装空间、运输通道、安装顺序模拟。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note note--info">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+            <div>以上数值与做法均为通用工程提示，具体净距、通道宽度和防护要求应以现行规范、设备资料与项目设计文件为准。</div>
+          </div>
+        </div>
+      </section>
+
+      <nav class="page-pager" aria-label="模块翻页">
+        <a class="pager-link" href="../index.html">
+          <span class="pager-dir">← 返回</span>
+          <span class="pager-title">首页 · 四大知识模块</span>
+        </a>
+        <a class="pager-link pager-link--next" href="ptu-product.html">
+          <span class="pager-dir">下一模块 →</span>
+          <span class="pager-title">PTU 产品功能与系统拆解</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/interactions.js"></script>
+  <script src="../js/diagrams.js"></script>
+  <script src="../js/search.js"></script>
+</body>
+</html>

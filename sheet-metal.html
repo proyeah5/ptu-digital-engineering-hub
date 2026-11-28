@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>钣金工艺与制造工程 · PTU Digital Engineering Hub</title>
+  <meta name="description" content="钣金材料、制造工艺流程、十五个核心工程问题、DFM/DFA 与制造质量控制。">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body data-root="../" data-page="sheet" data-breadcrumb="钣金工艺与制造工程">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div id="site-header"></div>
+
+  <div class="shell">
+    <aside class="page-sidebar" aria-label="本页目录">
+      <div class="side-card">
+        <div class="side-title">本页目录</div>
+        <ul class="side-nav">
+          <li><a class="side-link" href="#fundamentals">钣金基础</a></li>
+          <li><a class="side-link" href="#processes">制造工艺</a></li>
+          <li><a class="side-link" href="#problems">核心工程问题</a></li>
+          <li><a class="side-link" href="#dfm">DFM 与 DFA</a></li>
+          <li><a class="side-link" href="#quality">质量控制</a></li>
+        </ul>
+        <div class="side-meta">
+          相关模块
+          <a href="ptu-product.html#architecture">PTU 结构舱体层 →</a>
+          <a href="bim-engineering.html#manufacturing">BIM 与制造集成 →</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="page-main" id="main">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="面包屑"></nav>
+
+      <header class="page-head">
+        <span class="eyebrow">MODULE 03 · SHEET METAL</span>
+        <h1 class="page-title">钣金工艺与制造工程</h1>
+        <p class="page-lede">
+          钣金是 PTU 舱体围护、结构框架与设备安装接口的主要实现方式。理解材料、工艺与制造约束，
+          才能让设计在工厂里被准确、稳定、经济地制造出来。
+        </p>
+        <div class="page-tags">
+          <span class="badge badge--industry">行业通用知识</span>
+          <span class="badge badge--concept">数值为经验示意</span>
+          <span class="badge badge--verify">工艺参数以工厂为准</span>
+        </div>
+      </header>
+
+      <!-- 7.1 钣金基础 -->
+      <section class="section" id="fundamentals" aria-labelledby="fund-title">
+        <div class="section-head">
+          <span class="section-index">7.1</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="fund-title">钣金基础</h2>
+            <p class="section-desc">材料与厚度是钣金设计的第一组决策，直接影响强度、重量、成本与可制造性。</p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <p class="lead">
+            钣金件通常由薄板经切割、折弯、焊接与表面处理形成。PTU 舱体中的围护板、门体、框架、设备安装梁
+            与进出线结构，均需要在材料性能、结构强度与制造工艺之间取得平衡。
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>表 7.1 常见钣金材料与适用场景（牌号为示例，不代表唯一选择）</caption>
+              <thead>
+                <tr><th>材料</th><th>常见示例</th><th>特点</th><th>典型用途</th><th>注意事项</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>冷轧钢板</strong></td><td>SPCC</td><td>表面平整、成形性好、成本适中。</td><td>喷涂件、内部结构件、门板。</td><td>需表面处理防锈，切口易腐蚀。</td></tr>
+                <tr><td><strong>热镀锌钢板</strong></td><td>SGCC</td><td>锌层提供防腐，性价比高。</td><td>围护板、框架、内部支撑。</td><td>焊接时锌层烧损，需局部处理。</td></tr>
+                <tr><td><strong>不锈钢板</strong></td><td>SUS304</td><td>耐腐蚀、外观好、强度较高。</td><td>外露面板、潮湿或洁净环境。</td><td>成本高、加工硬化明显、折弯回弹大。</td></tr>
+                <tr><td><strong>铝合金板</strong></td><td>5052</td><td>重量轻、耐腐蚀、易加工。</td><td>轻量化围护、装饰面板。</td><td>刚度较低，连接与焊接工艺特殊。</td></tr>
+                <tr><td><strong>镀铝锌钢板</strong></td><td>—</td><td>耐候与耐热性较好。</td><td>户外舱体围护、屋面与侧板。</td><td>切口与折弯处需防腐处理。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="subhead">厚度选择如何影响设计</div>
+          <div class="card-grid card-grid--4">
+            <article class="info-card">
+              <div class="card-index">FACTOR 01</div>
+              <h3>强度与刚度</h3>
+              <p>厚度增加会显著提升抗弯刚度，但并非越厚越好；可通过加强筋、折边与截面形状提高刚度。</p>
+            </article>
+            <article class="info-card">
+              <div class="card-index">FACTOR 02</div>
+              <h3>重量与运输</h3>
+              <p>板厚直接影响模组重量，进而影响运输限界、吊装方案与楼面荷载。</p>
+            </article>
+            <article class="info-card">
+              <div class="card-index">FACTOR 03</div>
+              <h3>成本</h3>
+              <p>材料用量、加工时间与表面处理面积共同决定成本；统一常用板厚可减少换料与库存。</p>
+            </article>
+            <article class="info-card">
+              <div class="card-index">FACTOR 04</div>
+              <h3>可制造性</h3>
+              <p>过厚板材折弯力大、回弹明显；过薄板材易变形、焊接易烧穿，需要匹配工艺能力。</p>
+            </article>
+          </div>
+
+          <div class="note note--info">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+            <div>材料牌号、板厚与表面处理要求应由结构计算、防腐等级与工厂工艺能力共同确定，本页表格仅用于建立选材思路。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7.2 制造工艺 -->
+      <section class="section" id="processes" aria-labelledby="process-title">
+        <div class="section-head">
+          <span class="section-index">7.2</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="process-title">主要制造工艺</h2>
+            <p class="section-desc">典型流程为：材料准备 → 激光切割 / 数控冲孔 → 折弯 → 焊接 → 打磨 → 表面处理 → 零部件装配 → 检验。</p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="process-strip">
+            <div class="process-step">
+              <div class="process-seq">01</div>
+              <div class="process-name">材料准备</div>
+              <p class="process-desc">按排版与套料方案下料，核对材质、板厚与批次。</p>
+            </div>
+            <div class="process-step">
+              <div class="process-seq">02</div>
+              <div class="process-name">激光切割 / 数控冲孔</div>
+              <p class="process-desc">形成外形轮廓与孔位，控制切缝、毛刺与热影响。</p>
+            </div>
+            <div class="process-step">
+              <div class="process-seq">03</div>
+              <div class="process-name">折弯</div>
+              <p class="process-desc">按展开尺寸与折弯顺序成形，控制角度与回弹。</p>
+            </div>
+            <div class="process-step">
+              <div class="process-seq">04</div>
+              <div class="process-name">焊接</div>
+              <p class="process-desc">连接框架与加强件，控制热输入与变形。</p>
+            </div>
+            <div class="process-step">
+              <div class="process-seq">05</div>
+              <div class="process-name">打磨</div>
+              <p class="process-desc">去除焊渣、飞溅与毛刺，为表面处理提供基础。</p>
+            </div>
+            <div class="process-step">
+              <div class="process-seq">06</div>
+              <div class="process-name">表面处理</div>
+              <p class="process-desc">前处理、喷涂或镀层，形成防腐与外观面。</p>
+            </div>
+            <div class="process-step">
+              <div class="process-seq">07</div>
+              <div class="process-name">零部件装配</div>
+              <p class="process-desc">安装门体、密封件、五金与设备安装接口。</p>
+            </div>
+            <div class="process-step">
+              <div class="process-seq">08</div>
+              <div class="process-name">检验</div>
+              <p class="process-desc">尺寸、角度、焊缝、外观与装配精度检查。</p>
+            </div>
+          </div>
+
+          <div class="subhead">制造过程影像参考</div>
+          <div class="gallery">
+            <figure class="figure">
+              <div class="figure-media">
+                <span class="figure-badge">实景参考</span>
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=industrial%20sheet%20metal%20laser%20cutting%20machine%20cutting%20steel%20plate%2C%20sparks%2C%20factory%2C%20close%20up%20industrial%20photography&image_size=landscape_4_3" alt="激光切割钢板产生火花的制造场景参考" loading="lazy">
+              </div>
+              <figcaption>激光切割 · 下料与轮廓成形</figcaption>
+            </figure>
+            <figure class="figure">
+              <div class="figure-media">
+                <span class="figure-badge">实景参考</span>
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=CNC%20press%20brake%20bending%20sheet%20metal%20plate%20in%20factory%2C%20operator%2C%20industrial%20photography&image_size=landscape_4_3" alt="数控折弯机折弯钢板的制造场景参考" loading="lazy">
+              </div>
+              <figcaption>数控折弯 · 角度与尺寸控制</figcaption>
+            </figure>
+            <figure class="figure">
+              <div class="figure-media">
+                <span class="figure-badge">实景参考</span>
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=sheet%20metal%20welding%20workstation%20with%20sparks%2C%20steel%20enclosure%20frame%2C%20industrial%20factory%20photography&image_size=landscape_4_3" alt="焊接钢制框架的制造场景参考" loading="lazy">
+              </div>
+              <figcaption>焊接 · 框架连接与结构稳定</figcaption>
+            </figure>
+            <figure class="figure">
+              <div class="figure-media">
+                <span class="figure-badge">实景参考</span>
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=sheet%20metal%20enclosure%20assembly%20line%20in%20factory%2C%20workers%20assembling%20electrical%20cabinet%20frames%2C%20industrial%20photography&image_size=landscape_4_3" alt="钣金机柜装配生产线的制造场景参考" loading="lazy">
+              </div>
+              <figcaption>装配 · 门体、密封与五金安装</figcaption>
+            </figure>
+          </div>
+
+          <div class="subhead">各工序的目的与质量关注</div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>表 7.2 主要工序、质量关注点与可能的替代工艺</caption>
+              <thead>
+                <tr><th>工序</th><th>目的</th><th>质量关注点</th><th>替代 / 变体</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>材料准备</strong></td><td>获得符合材质与板厚要求的坯料。</td><td>材质证明、板厚公差、表面缺陷。</td><td>外协下料、卷材开平。</td></tr>
+                <tr><td><strong>切割 / 冲孔</strong></td><td>形成轮廓、孔位与开孔。</td><td>尺寸精度、毛刺、切缝质量、孔位偏差。</td><td>等离子切割、水刀、模具冲压。</td></tr>
+                <tr><td><strong>折弯</strong></td><td>将平板成形为三维结构。</td><td>折弯角度、折弯线位置、回弹、表面压痕。</td><td>滚弯、拉弯、翻边。</td></tr>
+                <tr><td><strong>焊接</strong></td><td>连接零件并形成刚性框架。</td><td>焊缝质量、变形、烧穿、锌层烧损。</td><td>铆接、螺栓连接、胶接。</td></tr>
+                <tr><td><strong>打磨</strong></td><td>改善表面与边角，准备涂装。</td><td>表面平整度、毛刺去除、过度打磨减薄。</td><td>拉丝、喷砂。</td></tr>
+                <tr><td><strong>表面处理</strong></td><td>防腐与外观。</td><td>膜厚、附着力、色差、边角覆盖。</td><td>粉末喷涂、电泳、热镀锌。</td></tr>
+                <tr><td><strong>装配</strong></td><td>形成可交付的部件或舱体。</td><td>孔位对齐、门缝、密封压缩量、紧固扭矩。</td><td>工位化装配、预装配。</td></tr>
+                <tr><td><strong>检验</strong></td><td>验证符合图纸与工艺要求。</td><td>尺寸、角度、外观、功能与记录完整性。</td><td>抽检、全检、三坐标检测。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/></svg>
+            <div>实际工艺路线取决于零件设计、批量、精度要求与工厂设备能力。同一零件在不同工厂可能采用不同工艺组合，设计应以确认后的工艺方案为准。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7.3 核心工程问题 -->
+      <section class="section" id="problems" aria-labelledby="problems-title">
+        <div class="section-head">
+          <span class="section-index">7.3</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="problems-title">核心钣金工程问题</h2>
+            <p class="section-desc">以下十五个问题覆盖材料、折弯、焊接、公差、防护与运维。每个问题均说明成因、影响、识别方法、解决方向与 BIM 的作用。</p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="subhead">折弯与展开示意</div>
+          <div class="diagram-panel">
+            <div class="diagram-toolbar">
+              <span class="dt-title">BEND &amp; FLAT PATTERN</span>
+              <span class="dt-hint">示意，非比例</span>
+            </div>
+            <svg viewBox="0 0 660 330" role="img" aria-label="折弯截面与展开长度示意图">
+              <defs>
+                <marker id="dimArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M0 0 10 5 0 10z" fill="rgba(100,120,150,0.8)"></path>
+                </marker>
+              </defs>
+              <text class="diagram-title" x="30" y="28">折弯截面（侧视）</text>
+
+              <path d="M60 200 H330 Q366 200 366 164 V80" fill="none" stroke="#2f5f9e" stroke-width="14" stroke-linejoin="round"></path>
+              <path d="M60 200 H330 Q366 200 366 164 V80" fill="none" stroke="rgba(8,145,178,0.5)" stroke-width="1" stroke-dasharray="5 4"></path>
+
+              <line x1="60" y1="193" x2="60" y2="207" stroke="rgba(100,120,150,0.6)" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"></line>
+              <text x="72" y="203" fill="#5f708a" font-size="10">T 板厚</text>
+
+              <line x1="330" y1="219" x2="366" y2="219" stroke="rgba(180,130,30,0.7)" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"></line>
+              <text x="330" y="240" fill="#a16207" font-size="10">r 内半径</text>
+
+              <path d="M330 250 A60 60 0 0 0 390 190" fill="none" stroke="rgba(180,130,30,0.55)"></path>
+              <text x="392" y="190" fill="#a16207" font-size="10">θ 折弯角</text>
+
+              <text x="120" y="188" fill="#5f708a" font-size="10">中性层</text>
+              <text x="384" y="120" fill="#5f708a" font-size="9">外层拉伸 / 内层压缩</text>
+
+              <text class="diagram-title" x="30" y="282">展开长度</text>
+              <rect x="60" y="292" width="250" height="18" fill="rgba(47,143,255,0.18)" stroke="rgba(47,143,255,0.5)"></rect>
+              <rect x="310" y="292" width="60" height="18" fill="rgba(240,179,74,0.18)" stroke="rgba(180,130,30,0.55)" stroke-dasharray="3 3"></rect>
+              <rect x="370" y="292" width="200" height="18" fill="rgba(47,143,255,0.18)" stroke="rgba(47,143,255,0.5)"></rect>
+              <text x="185" y="305" text-anchor="middle" fill="#1d4ed8" font-size="10">A</text>
+              <text x="340" y="305" text-anchor="middle" fill="#a16207" font-size="10">BA</text>
+              <text x="470" y="305" text-anchor="middle" fill="#1d4ed8" font-size="10">B</text>
+              <text class="diagram-note" x="60" y="326">展开长度 L = A + B + BA（示意，实际中性层位置由 K 因子决定）</text>
+            </svg>
+            <div class="diagram-caption">
+              <span>图 7.3-A 折弯截面、中性层与展开长度</span>
+              <span>SCHEMATIC / NOT TO SCALE</span>
+            </div>
+          </div>
+
+          <div class="formula">
+            L = A + B + BA<br>
+            BA = (π / 180) × θ × (r + K × T)
+            <span class="f-note">L 展开长度；A、B 直边长度；BA 折弯补偿；θ 折弯角度（度）；r 内折弯半径；T 板厚；K 为中性层系数，随材料、厚度与模具变化。</span>
+          </div>
+
+          <div class="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/></svg>
+            <div>K 因子通常在 0.3–0.5 范围内取值，但会随材料与工艺变化，必须以实际试折校准。上式为工程计算示意，不替代工厂工艺参数。</div>
+          </div>
+
+          <div class="subhead">十五个工程问题</div>
+          <div class="accordion">
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-idx">01</span><span class="acc-title">材料选择与厚度</span><span class="acc-meta">材料 / 结构</span><span class="acc-sign" aria-hidden="true"></span>
+              </button>
+              <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+                <div class="field-grid">
+                  <dl class="field"><dt>为什么发生</dt><dd>不同部位承受的荷载、腐蚀环境与加工要求不同，而板厚又直接影响刚度、重量与成本。</dd></dl>
+                  <dl class="field"><dt>对设计 / 制造的影响</dt><dd>板厚不足易变形、防护差；板厚过大则折弯力大、重量与运输成本上升。</dd></dl>
+                  <dl class="field"><dt>如何识别</dt><dd>通过荷载与刚度计算、样件试制、折弯设备能力评估进行判断。</dd></dl>
+                  <dl class="field"><dt>解决方向</dt><dd>按部位分级选材，承力件加厚或增加加强筋，尽量减少板厚规格以便统一采购与排版。</dd></dl>
+                  <dl class="field"><dt>BIM 如何帮助</dt><dd>为构件赋予板厚、材质参数，统计用量并检查与设备安装接口的匹配。</dd></dl>
+                </div>
+              </div></div></div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-idx">02</span><span class="acc-title">折弯半径与折弯补偿</span><span class="acc-meta">折弯 / 展开</span><span class="acc-sign" aria-hidden="true"></span>
+              </button>
+              <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+                <div class="field-grid">
+                  <dl class="field"><dt>为什么发生</dt><dd>折弯时外层材料被拉伸、内层被压缩，只有中性层长度不变，展开尺寸必须据此修正。</dd></dl>
+                  <dl class="field"><dt>对设计 / 制造的影响</dt><dd>补偿计算错误会导致展开尺寸偏差，进而造成折弯后尺寸超差、装配不齐。</dd></dl>
+                  <dl class="field"><dt>如何识别</dt><dd>首件试折测量、对比展开计算值与实测值、检查折弯线位置。</dd></dl>
+                  <dl class="field"><dt>解决方向</dt><dd>按材料与板厚设定最小弯曲半径，使用折弯补偿或折弯扣除修正展开，固定模具与工艺。</dd></dl>
+                  <dl class="field"><dt>BIM 如何帮助</dt><dd>以参数化方式记录板厚、半径与折弯方向，将展开数据传递给制造与拆图环节。</dd></dl>
+                </div>
+              </div></div></div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-idx">03</span><span class="acc-title">K 因子与展开计算</span><span class="acc-meta">计算 / 工艺</span><span class="acc-sign" aria-hidden="true"></span>
+              </button>
+              <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+                <div class="field-grid">
+                  <dl class="field"><dt>为什么发生</dt><dd>中性层位置受材料性能、板厚、折弯半径与模具间隙影响，K 因子并非常数。</dd></dl>
+                  <dl class="field"><dt>对设计 / 制造的影响</dt><dd>K 值偏差会造成展开长度误差，尤其在不锈钢与铝板上更明显。</dd></dl>
+                  <dl class="field"><dt>如何识别</dt><dd>通过折弯试验反算 K 值，或对比不同批次零件的实测展开尺寸。</dd></dl>
+                  <dl class="field"><dt>解决方向</dt><dd>建立企业内部的材料—工艺 K 值表，固定设备与模具，变更时重新校准。</dd></dl>
+                  <dl class="field"><dt>BIM 如何帮助</dt><dd>将 K 值与展开参数作为构件信息管理，在明细表中统计与复核。</dd></dl>
+                </div>
+              </div></div></div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-idx">04</span><span class="acc-title">孔到折弯边距离</span><span class="acc-meta">折弯 / 孔位</span><span class="acc-sign" aria-hidden="true"></span>
+              </button>
+              <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+                <div class="field-grid">
+                  <dl class="field"><dt>为什么发生</dt><dd>折弯时孔附近材料参与拉伸或压缩，距离折弯线过近会导致孔变形或位置偏移。</dd></dl>
+                  <dl class="field"><dt>对设计 / 制造的影响</dt><dd>孔变形会影响螺栓连接、接地端子与设备安装精度。</dd></dl>
+                  <dl class="field"><dt>如何识别</dt><dd>首件检验、孔位测量与目视检查折弯区域的变形。</dd></dl>
+                  <dl class="field"><dt>解决方向</dt><dd>保持足够孔边距（经验上常取不小于 2.5 倍板厚加弯曲半径，实际以工艺为准），或调整为先折弯后冲孔。</dd></dl>
+                  <dl class="field"><dt>BIM 如何帮助</dt><dd>在模型中检查孔中心到折弯线的距离，提前标记风险位置。</dd></dl>
+                </div>
+              </div></div></div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-idx">05</span><span class="acc-title">折弯回弹与角度偏差</span><span class="acc-meta">折弯 / 精度</span><span class="acc-sign" aria-hidden="true"></span>
+              </button>
+              <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+                <div class="field-grid">
+                  <dl class="field"><dt>为什么发生</dt><dd>折弯卸载后材料发生弹性恢复，高强度材料与薄板的回弹更明显。</dd></dl>
+                  <dl class="field"><dt>对设计 / 制造的影响</dt><dd>折弯角度偏大、平面度差，导致装配间隙不均、门体不贴合。</dd></dl>
+                  <dl class="field"><dt>如何识别</dt><dd>角度尺或检具测量、试折不同批次材料、观察装配后的间隙。</dd></dl>
+                  <dl class="field"><dt>解决方向</dt><dd>采用过弯补偿、调整模具间隙与折弯速度，必要时在结构上增加加强筋控制变形。</dd></dl>
+                  <dl class="field"><dt>BIM 如何帮助</dt><dd>在模型中标注折弯角度公差与工艺要求，辅助装配间隙检查。</dd></dl>
+                </div>
+              </div></div></div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-idx">06</span><span class="acc-title">焊接变形与结构稳定性</span><span class="acc-meta">焊接 / 结构</span><span class="acc-sign" aria-hidden="true"></span>
+              </button>
+              <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+                <div class="field-grid">
+                  <dl class="field"><dt>为什么发生</dt><dd>焊接热输入造成局部膨胀与收缩，冷却后形成残余应力与翘曲。</dd></dl>
+                  <dl class="field"><dt>对设计 / 制造的影响</dt><dd>框架扭曲、面板不平、尺寸超差，严重时影响门体与设备安装。</dd></dl>
+                  <dl class="field"><dt>如何识别</dt><dd>焊后平台检查、尺寸测量、观察焊缝周边波浪变形。</dd></dl>
+                  <dl class="field"><dt>解决方向</dt><dd>合理布置焊缝与焊接顺序，采用对称焊接、夹具约束与焊后矫正，减少不必要的连续长焊缝。</dd></dl>
+                  <dl class="field"><dt>BIM 如何帮助</dt><dd>表达焊缝位置与结构加强件，结合装配顺序检查焊接可达性。</dd></dl>
+                </div>
+              </div></div></div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-idx">07</span><span class="acc-title">尺寸公差与装配精度</span><span class="acc-meta">公差 / 装配</span><span class="acc-sign" aria-hidden="true"></span>
+              </button>
+              <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+                <div class="field-grid">
+                  <dl class="field"><dt>为什么发生</dt><dd>多个零件与工序的误差逐级累积，最终在装配界面集中体现。</dd></dl>
+                  <dl class="field"><dt>对设计 / 制造的影响</dt><dd>门缝不均、面板错位、设备安装孔对不上，导致现场返工。</dd></dl>
+                  <dl class="field"><dt>如何识别</dt><dd>首件检验、检具测量、三坐标抽检与试装配。</dd></dl>
+                  <dl class="field"><dt>解决方向</dt><dd>进行公差链分析，统一基准，采用可调安装结构与调整垫片，关键接口优先预装配验证。</dd></dl>
+                  <dl class="field"><dt>BIM 如何帮助</dt><dd>在模型中定义接口基准与公差信息，进行装配模拟与净距检查。</dd></dl>
+                </div>
+              </div></div></div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-idx">08</span><span class="acc-title">表面处理与防腐</span><span class="acc-meta">涂层 / 防腐</span><span class="acc-sign" aria-hidden="true"></span>
+              </button>
+              <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+                <div class="field-grid">
+                  <dl class="field"><dt>为什么发生</dt><dd>钢板在潮湿与污染环境中易腐蚀，涂层附着力又高度依赖前处理质量。</dd></dl>
+                  <dl class="field"><dt>对设计 / 制造的影响</dt><dd>锈蚀、掉漆、色差会影响外观、寿命与维护成本。</dd></dl>
+                  <dl class="field"><dt>如何识别</dt><dd>膜厚测量、附着力测试、盐雾试验与边角覆盖检查。</dd></dl>
+                  <dl class="field"><dt>解决方向</dt><dd>规范前处理，采用镀锌加喷涂或粉末喷涂，重视切口、焊缝与边角的防腐处理。</dd></dl>
+                  <dl class="field"><dt>BIM 如何帮助</dt><dd>记录材质与涂层要求，统计涂装面积，辅助外协与成本核算。</dd></dl>
+                </div>
+              </div></div></div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-idx">09</span><span class="acc-title">密封与防护等级</span><span class="acc-meta">密封 / IP</span><span class="acc-sign" aria-hidden="true"></span>
+              </button>
+              <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+                <div class="field-grid">
+                  <dl class="field"><dt>为什么发生</dt><dd>舱体需要在户外或复杂环境中防尘防水，门缝、开孔、焊缝与拼接处是薄弱环节。</dd></dl>
+                  <dl class="field"><dt>对设计 / 制造的影响</dt><dd>进水进尘会降低绝缘、加速腐蚀，甚至引发设备故障。</dd></dl>
+                  <dl class="field"><dt>如何识别</dt><dd>淋雨试验、气密试验、检查密封条压缩量与开孔封堵。</dd></dl>
+                  <dl class="field"><dt>解决方向</dt><dd>合理设计密封条与迷宫结构，规范开孔封堵与排水，焊接处连续密封。</dd></dl>
+                  <dl class="field"><dt>BIM 如何帮助</dt><dd>表达密封件、开孔与防护等级信息，检查开孔与管线是否冲突。</dd></dl>
+                </div>
+              </div></div></div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-idx">10</span><span class="acc-title">设备安装接口</span><span class="acc-meta">接口 / 装配</span><span class="acc-sign" aria-hidden="true"></span>
+              </button>
+              <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+                <div class="field-grid">
+                  <dl class="field"><dt>为什么发生</dt><dd>设备尺寸、安装孔位与底座形式来自不同厂商，与舱体结构之间容易出现不匹配。</dd></dl>
+                  <dl class="field"><dt>对设计 / 制造的影响</dt><dd>设备无法就位、孔位错开，现场需要切割或加垫，影响质量与工期。</dd></dl>
+                  <dl class="field"><dt>如何识别</dt><dd>核对设备接口清单、检查安装孔距与荷载，进行工厂预装配。</dd></dl>
+                  <dl class="field"><dt>解决方向</dt><dd>采用标准化安装孔阵与可调安装结构，设备资料前置确认，关键设备做接口样板。</dd></dl>
+                  <dl class="field"><dt>BIM 如何帮助</dt><dd>以设备族参数表达安装接口与荷载，进行预装配与净距检查。</dd></dl>
+                </div>
+              </div></div></div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-idx">11</span><span class="acc-title">电缆进出线开孔</span><span class="acc-meta">开孔 / 路由</span><span class="acc-sign" aria-hidden="true"></span>
+              </button>
+              <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+                <div class="field-grid">
+                  <dl class="field"><dt>为什么发生</dt><dd>电缆与母线槽需要穿越舱体，开孔位置受设备布置、桥架标高与结构构件限制。</dd></dl>
+                  <dl class="field"><dt>对设计 / 制造的影响</dt><dd>开孔不当会造成弯曲半径不足、密封失效，或削弱结构强度。</dd></dl>
+                  <dl class="field"><dt>如何识别</dt><dd>核查路由与开孔位置，检查弯曲半径，进行模型碰撞检查。</dd></dl>
+                  <dl class="field"><dt>解决方向</dt><dd>合理确定开孔尺寸与位置，设置护口与封堵，强弱电分开，必要时做结构补强。</dd></dl>
+                  <dl class="field"><dt>BIM 如何帮助</dt><dd>将开孔与桥架、母线槽、设备接口一同建模，提前发现冲突。</dd></dl>
+                </div>
+              </div></div></div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-idx">12</span><span class="acc-title">接地与电气连续性</span><span class="acc-meta">接地 / 安全</span><span class="acc-sign" aria-hidden="true"></span>
+              </button>
+              <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+                <div class="field-grid">
+                  <dl class="field"><dt>为什么发生</dt><dd>喷涂、密封胶与铰链连接会破坏金属件之间的导电通路，形成接地盲区。</dd></dl>
+                  <dl class="field"><dt>对设计 / 制造的影响</dt><dd>接地电阻超标，存在触电与设备损坏风险，验收难以通过。</dd></dl>
+                  <dl class="field"><dt>如何识别</dt><dd>接地电阻测试、目视检查跨接线与去漆接触面。</dd></dl>
+                  <dl class="field"><dt>解决方向</dt><dd>设置专用接地端子与跨接线，保证金属接触面去漆并可靠紧固，门体与可拆面板单独跨接。</dd></dl>
+                  <dl class="field"><dt>BIM 如何帮助</dt><dd>表达接地端子与跨接点位，形成接地路径与检查清单。</dd></dl>
+                </div>
+              </div></div></div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-idx">13</span><span class="acc-title">通风与散热</span><span class="acc-meta">热管理 / 防护</span><span class="acc-sign" aria-hidden="true"></span>
+              </button>
+              <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+                <div class="field-grid">
+                  <dl class="field"><dt>为什么发生</dt><dd>设备发热需要排出舱外，而百叶、风机与过滤网开孔又会影响防护与结构完整性。</dd></dl>
+                  <dl class="field"><dt>对设计 / 制造的影响</dt><dd>散热不足导致设备降容或停机，开孔处理不当则引起进水进尘。</dd></dl>
+                  <dl class="field"><dt>如何识别</dt><dd>热仿真、温度实测、风量测量与防护试验。</dd></dl>
+                  <dl class="field"><dt>解决方向</dt><dd>合理组织风道，采用防雨百叶与过滤网，风机考虑冗余，避免热风短路。</dd></dl>
+                  <dl class="field"><dt>BIM 如何帮助</dt><dd>表达风口、风道与设备发热参数，检查风道与结构、管线的冲突。</dd></dl>
+                </div>
+              </div></div></div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-idx">14</span><span class="acc-title">运输与吊装要求</span><span class="acc-meta">运输 / 结构</span><span class="acc-sign" aria-hidden="true"></span>
+              </button>
+              <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+                <div class="field-grid">
+                  <dl class="field"><dt>为什么发生</dt><dd>预制模组尺寸大、重量集中，受道路限界、吊装设备能力与现场条件限制。</dd></dl>
+                  <dl class="field"><dt>对设计 / 制造的影响</dt><dd>超出限界无法运输，吊点设置不当会造成结构变形或安全事故。</dd></dl>
+                  <dl class="field"><dt>如何识别</dt><dd>核查运输限界与重量、计算吊点与重心、评估现场吊装空间。</dd></dl>
+                  <dl class="field"><dt>解决方向</dt><dd>必要时分段设计，设置加强吊点与运输工装，控制重心并加固内部设备。</dd></dl>
+                  <dl class="field"><dt>BIM 如何帮助</dt><dd>表达运输外形包络、吊点与重心，模拟吊装与就位路径。</dd></dl>
+                </div>
+              </div></div></div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-idx">15</span><span class="acc-title">维护可达性</span><span class="acc-meta">运维 / 空间</span><span class="acc-sign" aria-hidden="true"></span>
+              </button>
+              <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+                <div class="field-grid">
+                  <dl class="field"><dt>为什么发生</dt><dd>设备需要检修与更换，但结构、管线与设备布置可能挤占维护空间。</dd></dl>
+                  <dl class="field"><dt>对设计 / 制造的影响</dt><dd>维护困难会延长停机时间，甚至需要拆改结构才能更换设备。</dd></dl>
+                  <dl class="field"><dt>如何识别</dt><dd>净距分析、模型漫游、检查门体开启与面板拆卸空间。</dd></dl>
+                  <dl class="field"><dt>解决方向</dt><dd>设置可拆面板与检修门，采用快拆结构，预留操作与更换通道。</dd></dl>
+                  <dl class="field"><dt>BIM 如何帮助</dt><dd>建立检修空间体量，检查门开启范围与通道净宽，输出净距分析报告。</dd></dl>
+                </div>
+              </div></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7.4 DFM / DFA -->
+      <section class="section" id="dfm" aria-labelledby="dfm-title">
+        <div class="section-head">
+          <span class="section-index">7.4</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="dfm-title">面向制造与装配的设计</h2>
+            <p class="section-desc">DFM 关注“能不能造”，DFA 关注“好不好装”。两者共同决定产品的成本、质量与交付效率。</p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="card-grid card-grid--2">
+            <article class="info-card">
+              <div class="card-index">DFM · DESIGN FOR MANUFACTURING</div>
+              <h3>面向制造的设计</h3>
+              <p>在设计阶段考虑材料、工艺、公差与设备能力，减少不可制造、难加工或成本过高的结构。</p>
+              <ul>
+                <li>统一板厚与材料规格</li>
+                <li>合理设置折弯半径与孔边距</li>
+                <li>减少非必要的焊接与特殊工艺</li>
+                <li>外形与孔位便于套料与定位</li>
+              </ul>
+            </article>
+            <article class="info-card">
+              <div class="card-index">DFA · DESIGN FOR ASSEMBLY</div>
+              <h3>面向装配的设计</h3>
+              <p>通过结构简化与接口标准化，让装配顺序清晰、定位可靠、减少调整与返工。</p>
+              <ul>
+                <li>模块化拆分与预装配</li>
+                <li>统一孔阵与紧固件规格</li>
+                <li>预留工具操作空间</li>
+                <li>减少装配方向与零件数量</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="subhead">可落地的设计策略</div>
+          <div class="chips">
+            <span class="chip chip--accent">标准化构件</span>
+            <span class="chip">减少零件数量</span>
+            <span class="chip">模块化装配</span>
+            <span class="chip">紧固件可达</span>
+            <span class="chip">统一孔阵</span>
+            <span class="chip">合理装配公差</span>
+            <span class="chip">可维护接口</span>
+          </div>
+
+          <div class="note note--info" style="margin-top:16px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+            <div>DFM/DFA 的检查应在设计早期进行，并与工厂工艺人员共同评审；越晚调整，返工成本越高。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7.5 质量控制 -->
+      <section class="section" id="quality" aria-labelledby="quality-title">
+        <div class="section-head">
+          <span class="section-index">7.5</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="quality-title">制造质量控制</h2>
+            <p class="section-desc">质量控制贯穿下料、折弯、焊接、表面处理、装配到最终检验，需要可测量的项目与可追溯的记录。</p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="split">
+            <div class="split-copy">
+              <p class="lead">
+                预制化的优势建立在“质量可复现”之上。如果缺少过程检验与记录，工厂制造只是把现场问题搬到了工厂。
+              </p>
+              <p>
+                质量控制应围绕关键特性展开：影响装配与安全的尺寸优先，外观与防腐按等级控制，
+                并保留可追溯的材料、工艺与检验记录。
+              </p>
+              <ul class="checklist">
+                <li>材料证明与板厚复核</li>
+                <li>首件尺寸与孔位检验</li>
+                <li>折弯角度与展开尺寸</li>
+                <li>焊缝外观与变形检查</li>
+                <li>涂层膜厚与附着力</li>
+                <li>门缝、密封与装配精度</li>
+              </ul>
+            </div>
+            <div class="split-media">
+              <figure class="figure figure--tall">
+                <div class="figure-media">
+                  <span class="figure-badge">实景参考</span>
+                  <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=quality%20inspection%20of%20sheet%20metal%20parts%20with%20caliper%20and%20angle%20gauge%20in%20factory%2C%20industrial%20photography&image_size=landscape_4_3" alt="使用卡尺与角度尺检验钣金件的场景参考" loading="lazy">
+                </div>
+                <figcaption>
+                  <span>钣金件尺寸与角度检验 · 场景参考</span>
+                  <span class="fig-id">FIG. 7.5-A</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-top:16px;">
+            <table class="data-table">
+              <caption>表 7.5 制造质量检验项目</caption>
+              <thead>
+                <tr><th>检验项目</th><th>常用方法</th><th>关注重点</th><th>记录建议</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>尺寸检验</strong></td><td>卷尺、卡尺、检具、三坐标。</td><td>外形尺寸、孔位、孔距与基准。</td><td>首件报告与抽检记录。</td></tr>
+                <tr><td><strong>折弯角度</strong></td><td>角度尺、样板、投影测量。</td><td>角度偏差、折弯线位置与回弹。</td><td>角度实测值。</td></tr>
+                <tr><td><strong>焊接质量</strong></td><td>目视、焊缝量规、必要时无损检测。</td><td>焊缝尺寸、气孔、烧穿与变形。</td><td>焊缝检验记录。</td></tr>
+                <tr><td><strong>表面质量</strong></td><td>目视、膜厚仪、附着力测试。</td><td>色差、流挂、露底、边角覆盖。</td><td>膜厚与附着力结果。</td></tr>
+                <tr><td><strong>装配精度</strong></td><td>试装配、塞尺、间隙测量。</td><td>门缝均匀性、面板平整、孔位对齐。</td><td>装配检验表。</td></tr>
+                <tr><td><strong>接口检验</strong></td><td>样板、设备接口核对、预装配。</td><td>设备安装孔、进出线开孔与密封。</td><td>接口确认记录。</td></tr>
+                <tr><td><strong>最终检验</strong></td><td>整机检查、功能与标识核对。</td><td>完整性、标识、随机文件与包装。</td><td>出厂检验报告。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/></svg>
+            <div>检验方法、抽样比例与判定标准应依据项目质量计划、合同要求与企业工艺文件确定，本表仅为通用框架。</div>
+          </div>
+        </div>
+      </section>
+
+      <nav class="page-pager" aria-label="模块翻页">
+        <a class="pager-link" href="ptu-product.html">
+          <span class="pager-dir">← 上一模块</span>
+          <span class="pager-title">PTU 产品功能与系统拆解</span>
+        </a>
+        <a class="pager-link pager-link--next" href="bim-engineering.html">
+          <span class="pager-dir">下一模块 →</span>
+          <span class="pager-title">BIM 应用与工程成果交付</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/interactions.js"></script>
+  <script src="../js/diagrams.js"></script>
+  <script src="../js/search.js"></script>
+</body>
+</html>

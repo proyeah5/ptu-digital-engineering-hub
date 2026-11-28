@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PTU 产品功能与系统拆解 · PTU Digital Engineering Hub</title>
+  <meta name="description" content="PTU 预制电力模组的产品定义、五层概念架构、功能拆解、生命周期与工程关系。">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body data-root="../" data-page="ptu" data-breadcrumb="PTU 产品功能与系统拆解">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div id="site-header"></div>
+
+  <div class="shell">
+    <aside class="page-sidebar" aria-label="本页目录">
+      <div class="side-card">
+        <div class="side-title">本页目录</div>
+        <ul class="side-nav">
+          <li><a class="side-link" href="#definition">产品定义</a></li>
+          <li><a class="side-link" href="#architecture">产品架构</a></li>
+          <li><a class="side-link" href="#breakdown">功能拆解</a></li>
+          <li><a class="side-link" href="#lifecycle">产品生命周期</a></li>
+          <li><a class="side-link" href="#relations">工程关系</a></li>
+        </ul>
+        <div class="side-meta">
+          相关模块
+          <a href="electrical-system.html#arch">数据中心供电架构 →</a>
+          <a href="sheet-metal.html#processes">钣金制造工艺 →</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="page-main" id="main">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="面包屑"></nav>
+
+      <header class="page-head">
+        <span class="eyebrow">MODULE 02 · PRODUCT &amp; SYSTEM</span>
+        <h1 class="page-title">PTU 产品功能与系统拆解</h1>
+        <p class="page-lede">
+          从工程视角理解 PTU 预制电力模组：它解决什么问题、由哪些功能层构成、每个子系统承担什么职责，
+          以及这些系统如何在全生命周期中逐步实现。
+        </p>
+        <div class="page-tags">
+          <span class="badge badge--industry">行业通用知识</span>
+          <span class="badge badge--concept">五层架构为概念性分类</span>
+          <span class="badge badge--verify">产品配置需核对官方文档</span>
+        </div>
+      </header>
+
+      <!-- 6.1 产品定义 -->
+      <section class="section" id="definition" aria-labelledby="def-title">
+        <div class="section-head">
+          <span class="section-index">6.1</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="def-title">产品定义：为什么需要预制电力模组</h2>
+            <p class="section-desc">PTU 是面向数据中心基础设施的预制电力模组，把传统分散的现场电气施工转为工厂集成、测试后交付的模块化产品。</p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="split">
+            <div class="split-copy">
+              <p class="lead">
+                数据中心的电力系统通常涉及高压配电、变压器、低压配电、UPS、电池与末端配电等多类设备，
+                传统模式需要在现场完成大量土建配合、设备就位、接线与调试工作。
+              </p>
+              <p>
+                PTU 将这些设备与配套的机械、结构、安全与监控系统在工厂内集成为预制模组，
+                在受控环境下完成装配与测试，再运输至现场进行就位与接口连接。其工程价值在于
+                <strong>把不可控的现场作业转化为可计划的工厂制造</strong>。
+              </p>
+              <p>
+                预制化并不等于简单地把设备装进集装箱。它要求设计阶段就明确设备布置、结构承载、进出线路径、
+                散热方案与运输限界，并通过 BIM 与制造信息的协同保证工厂与现场的一致性。
+              </p>
+            </div>
+            <div class="split-media">
+              <figure class="figure">
+                <div class="figure-media">
+                  <span class="figure-badge">实景参考 / 示意</span>
+                  <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=inside%20prefabricated%20modular%20power%20module%2C%20rows%20of%20switchgear%20and%20UPS%20equipment%2C%20clean%20industrial%20interior%2C%20cable%20trays%2C%20wide%20angle%20photography&image_size=landscape_16_9" alt="预制电力模组内部设备布置的场景参考图" loading="lazy">
+                </div>
+                <figcaption>
+                  <span>预制电力模组内部 · 设备与通道</span>
+                  <span class="fig-id">FIG. 6.1-A</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="subhead">传统现场施工与预制模块对比</div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>表 6.1 两种建设模式的工程差异（概括性对比）</caption>
+              <thead>
+                <tr><th>对比维度</th><th>传统现场施工</th><th>预制电力模组</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>作业环境</strong></td><td>现场多专业交叉，受天气与土建进度影响。</td><td>工厂受控环境，工序稳定、质量可复现。</td></tr>
+                <tr><td><strong>质量一致性</strong></td><td>依赖现场工人水平与过程管理。</td><td>标准化工艺与工厂检验，一致性更好。</td></tr>
+                <tr><td><strong>建设周期</strong></td><td>现场工序串联，调试时间被压缩。</td><td>工厂预制与现场土建可并行，缩短现场工期。</td></tr>
+                <tr><td><strong>设计深度要求</strong></td><td>现场可做部分调整，容错空间较大。</td><td>设计需前置到制造级，接口必须提前冻结。</td></tr>
+                <tr><td><strong>扩容与改造</strong></td><td>受现场空间与停电窗口限制。</td><td>模块化扩容更灵活，但需统一接口标准。</td></tr>
+                <tr><td><strong>运输约束</strong></td><td>材料运输相对灵活。</td><td>受运输限界、重量与吊装条件约束。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card-grid card-grid--2" style="margin-top:16px;">
+            <article class="info-card">
+              <div class="card-index">ADVANTAGE</div>
+              <h3>主要优势</h3>
+              <ul>
+                <li>工厂预制提升质量一致性与可检验性。</li>
+                <li>现场工期缩短，减少交叉作业与返工。</li>
+                <li>模块化设计便于标准化与后续扩容。</li>
+                <li>设备与结构一体化，接口边界更清晰。</li>
+              </ul>
+            </article>
+            <article class="info-card">
+              <div class="card-index">LIMITATION</div>
+              <h3>局限与约束</h3>
+              <ul>
+                <li>前期设计深度要求高，变更成本更大。</li>
+                <li>受运输尺寸、重量与现场吊装条件限制。</li>
+                <li>需要工厂制造能力与供应链协同。</li>
+                <li>标准化与项目定制之间需要平衡。</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6.2 产品架构 -->
+      <section class="section" id="architecture" aria-labelledby="arch-title">
+        <div class="section-head">
+          <span class="section-index">6.2</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="arch-title">产品架构：五个功能层</h2>
+            <p class="section-desc">为便于学习，将 PTU 按功能划分为电气动力、机械环境、结构舱体、安全辅助与数字管理五个概念层。点击层级查看构成。</p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="layer-layout">
+            <div class="diagram-panel">
+              <div class="diagram-toolbar">
+                <span class="dt-title">PRODUCT ARCHITECTURE / 五层概念架构</span>
+                <span class="dt-hint">点击层级查看构成</span>
+              </div>
+              <svg id="layer-diagram" viewBox="0 0 640 450" role="group" aria-label="PTU 五层产品架构交互图">
+                <defs>
+                  <marker id="arrowLayer" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M0 0 10 5 0 10z" fill="rgba(8,145,178,0.8)"></path>
+                  </marker>
+                </defs>
+                <text class="diagram-title" x="120" y="38">PTU 系统集成层级</text>
+                <line x1="592" y1="398" x2="592" y2="66" stroke="rgba(8,145,178,0.45)" stroke-width="1" stroke-dasharray="4 5" marker-end="url(#arrowLayer)"></line>
+                <text x="612" y="236" fill="#5f708a" font-size="9" text-anchor="middle" transform="rotate(90 612 236)">集成层级</text>
+
+                <g class="slab" data-layer="5" role="button" tabindex="0" aria-label="查看数字管理系统">
+                  <rect class="slab-box" x="120" y="66" width="440" height="52" rx="4"></rect>
+                  <text class="slab-num" x="92" y="97" text-anchor="middle">L5</text>
+                  <text class="slab-title" x="140" y="90">数字管理系统</text>
+                  <text class="slab-en" x="140" y="106">DIGITAL MANAGEMENT SYSTEM</text>
+                </g>
+                <g class="slab" data-layer="4" role="button" tabindex="0" aria-label="查看安全与辅助系统">
+                  <rect class="slab-box" x="120" y="130" width="440" height="52" rx="4"></rect>
+                  <text class="slab-num" x="92" y="161" text-anchor="middle">L4</text>
+                  <text class="slab-title" x="140" y="154">安全与辅助系统</text>
+                  <text class="slab-en" x="140" y="170">SAFETY &amp; AUXILIARY SYSTEM</text>
+                </g>
+                <g class="slab" data-layer="3" role="button" tabindex="0" aria-label="查看结构舱体系统">
+                  <rect class="slab-box" x="120" y="194" width="440" height="52" rx="4"></rect>
+                  <text class="slab-num" x="92" y="225" text-anchor="middle">L3</text>
+                  <text class="slab-title" x="140" y="218">结构舱体系统</text>
+                  <text class="slab-en" x="140" y="234">STRUCTURAL ENCLOSURE SYSTEM</text>
+                </g>
+                <g class="slab" data-layer="2" role="button" tabindex="0" aria-label="查看机械与环境系统">
+                  <rect class="slab-box" x="120" y="258" width="440" height="52" rx="4"></rect>
+                  <text class="slab-num" x="92" y="289" text-anchor="middle">L2</text>
+                  <text class="slab-title" x="140" y="282">机械与环境系统</text>
+                  <text class="slab-en" x="140" y="298">MECHANICAL &amp; ENVIRONMENTAL SYSTEM</text>
+                </g>
+                <g class="slab" data-layer="1" role="button" tabindex="0" aria-label="查看电气动力系统">
+                  <rect class="slab-box" x="120" y="322" width="440" height="52" rx="4"></rect>
+                  <text class="slab-num" x="92" y="353" text-anchor="middle">L1</text>
+                  <text class="slab-title" x="140" y="346">电气动力系统</text>
+                  <text class="slab-en" x="140" y="362">ELECTRICAL POWER SYSTEM</text>
+                </g>
+
+                <text class="diagram-note" x="120" y="410">下层提供物理与功能基础，上层实现监测、管理与人机交互。</text>
+              </svg>
+              <div class="diagram-caption">
+                <span>图 6.2-B PTU 五层概念架构（学习导向分类）</span>
+                <span>SCHEMATIC / INTERACTIVE</span>
+              </div>
+            </div>
+
+            <div class="layer-panel" id="layer-detail" aria-live="polite">
+              <h3>第一层 · 电气动力系统</h3>
+              <p>承担电能的引入、变换、分配与不间断保障，是 PTU 的核心功能层。</p>
+            </div>
+          </div>
+
+          <div class="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/></svg>
+            <div>
+              <strong>重要说明：</strong>上述五层是学习导向的概念性分类，并非官方确认的 PTU 产品架构。
+              实际设备配置、系统边界与产品功能必须核对官方 PTU 技术文档。本站不提供具体产品型号、厂商参数或未经确认的功能描述。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6.3 功能拆解 -->
+      <section class="section" id="breakdown" aria-labelledby="breakdown-title">
+        <div class="section-head">
+          <span class="section-index">6.3</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="breakdown-title">功能拆解</h2>
+            <p class="section-desc">对每个子系统回答七个问题：做什么、为什么需要、包含什么、如何连接、空间要求、安装维护与 BIM 表达。</p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="tree-layout">
+            <div>
+              <ul class="tree" id="system-tree">
+                <li><button class="tree-btn is-active" type="button" data-sys="electrical" aria-pressed="true"><span class="tb-idx">01</span>电气动力子系统<span class="tb-sub">POWER</span></button></li>
+                <li><button class="tree-btn" type="button" data-sys="mechanical" aria-pressed="false"><span class="tb-idx">02</span>机械与环境子系统<span class="tb-sub">HVAC</span></button></li>
+                <li><button class="tree-btn" type="button" data-sys="structure" aria-pressed="false"><span class="tb-idx">03</span>结构舱体子系统<span class="tb-sub">ENCLOSURE</span></button></li>
+                <li><button class="tree-btn" type="button" data-sys="safety" aria-pressed="false"><span class="tb-idx">04</span>安全与辅助子系统<span class="tb-sub">SAFETY</span></button></li>
+                <li><button class="tree-btn" type="button" data-sys="digital" aria-pressed="false"><span class="tb-idx">05</span>数字管理子系统<span class="tb-sub">DIGITAL</span></button></li>
+              </ul>
+              <div class="note note--info" style="margin-top:14px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+                <div>拆解结果用于理解系统职责与接口，不代表具体产品的功能清单。</div>
+              </div>
+            </div>
+
+            <div class="detail-panel" id="system-detail" style="margin-top:0;" aria-live="polite">
+              <div class="detail-empty">选择左侧子系统查看功能拆解。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6.4 产品生命周期 -->
+      <section class="section" id="lifecycle" aria-labelledby="lifecycle-title">
+        <div class="section-head">
+          <span class="section-index">6.4</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="lifecycle-title">产品生命周期</h2>
+            <p class="section-desc">从需求分析到交付运维共十三个阶段。点击阶段查看该阶段所需的工程信息与输出成果。</p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="lifecycle-grid" id="lifecycle-grid">
+            <button class="lc-step is-active" type="button" data-stage="0" aria-pressed="true"><span class="lc-num">01</span>需求分析</button>
+            <button class="lc-step" type="button" data-stage="1" aria-pressed="false"><span class="lc-num">02</span>方案设计</button>
+            <button class="lc-step" type="button" data-stage="2" aria-pressed="false"><span class="lc-num">03</span>系统设计</button>
+            <button class="lc-step" type="button" data-stage="3" aria-pressed="false"><span class="lc-num">04</span>结构设计</button>
+            <button class="lc-step" type="button" data-stage="4" aria-pressed="false"><span class="lc-num">05</span>BIM 建模</button>
+            <button class="lc-step" type="button" data-stage="5" aria-pressed="false"><span class="lc-num">06</span>设计协调</button>
+            <button class="lc-step" type="button" data-stage="6" aria-pressed="false"><span class="lc-num">07</span>生产制造</button>
+            <button class="lc-step" type="button" data-stage="7" aria-pressed="false"><span class="lc-num">08</span>工厂预制装配</button>
+            <button class="lc-step" type="button" data-stage="8" aria-pressed="false"><span class="lc-num">09</span>工厂测试</button>
+            <button class="lc-step" type="button" data-stage="9" aria-pressed="false"><span class="lc-num">10</span>运输</button>
+            <button class="lc-step" type="button" data-stage="10" aria-pressed="false"><span class="lc-num">11</span>现场安装</button>
+            <button class="lc-step" type="button" data-stage="11" aria-pressed="false"><span class="lc-num">12</span>调试</button>
+            <button class="lc-step" type="button" data-stage="12" aria-pressed="false"><span class="lc-num">13</span>交付与运维</button>
+          </div>
+
+          <div class="detail-panel" id="lifecycle-detail" style="margin-top:16px;" aria-live="polite">
+            <div class="detail-empty">选择阶段查看工程信息。</div>
+          </div>
+
+          <div class="note note--info" style="margin-top:16px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+            <div>阶段划分与交付边界因项目模式而异；预制化项目通常将“设计协调”和“工厂测试”前置，以减少现场返工。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6.5 工程关系 -->
+      <section class="section" id="relations" aria-labelledby="relations-title">
+        <div class="section-head">
+          <span class="section-index">6.5</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="relations-title">产品工程关系</h2>
+            <p class="section-desc">电气、机械、结构、钣金、BIM、制造与安装调试之间通过接口条件相互约束，任何单专业优化都必须回到系统中验证。</p>
+          </div>
+        </div>
+
+        <div class="section-body">
+          <div class="diagram-panel">
+            <div class="diagram-toolbar">
+              <span class="dt-title">ENGINEERING RELATIONSHIP MAP</span>
+              <span class="dt-hint">接口驱动协同</span>
+            </div>
+            <svg viewBox="0 0 900 430" role="img" aria-label="PTU 产品各专业工程关系示意图">
+              <defs>
+                <radialGradient id="hubGlow">
+                  <stop offset="0%" stop-color="rgba(34,211,238,0.22)"></stop>
+                  <stop offset="100%" stop-color="rgba(34,211,238,0)"></stop>
+                </radialGradient>
+              </defs>
+              <circle cx="450" cy="215" r="128" fill="url(#hubGlow)"></circle>
+
+              <rect x="356" y="186" width="188" height="60" rx="5" fill="#ffffff" stroke="rgba(34,211,238,0.6)"></rect>
+              <text x="450" y="212" text-anchor="middle" fill="#0e7490" font-size="15">PTU 系统工程</text>
+              <text x="450" y="230" text-anchor="middle" fill="#5f708a" font-size="9" font-family="monospace">INTERFACE DRIVEN</text>
+
+              <line x1="450" y1="186" x2="450" y2="112" stroke="rgba(100,120,150,0.45)"></line>
+              <line x1="356" y1="200" x2="212" y2="128" stroke="rgba(100,120,150,0.45)"></line>
+              <line x1="544" y1="200" x2="688" y2="128" stroke="rgba(100,120,150,0.45)"></line>
+              <line x1="356" y1="232" x2="212" y2="304" stroke="rgba(100,120,150,0.45)"></line>
+              <line x1="450" y1="246" x2="450" y2="320" stroke="rgba(100,120,150,0.45)"></line>
+              <line x1="544" y1="232" x2="688" y2="304" stroke="rgba(100,120,150,0.45)"></line>
+              <line x1="544" y1="216" x2="748" y2="216" stroke="rgba(100,120,150,0.45)"></line>
+
+              <g class="node"><rect class="node-box" x="372" y="62" width="156" height="50" rx="4"></rect><text x="450" y="83">机械设计</text><text class="node-sub" x="450" y="99">散热 · 风道</text></g>
+              <g class="node"><rect class="node-box" x="128" y="92" width="156" height="50" rx="4"></rect><text x="206" y="113">电气设计</text><text class="node-sub" x="206" y="129">系统 · 保护</text></g>
+              <g class="node"><rect class="node-box" x="616" y="92" width="156" height="50" rx="4"></rect><text x="694" y="113">结构设计</text><text class="node-sub" x="694" y="129">承载 · 围护</text></g>
+              <g class="node"><rect class="node-box" x="128" y="278" width="156" height="50" rx="4"></rect><text x="206" y="299">钣金设计</text><text class="node-sub" x="206" y="315">折弯 · 焊接</text></g>
+              <g class="node"><rect class="node-box" x="372" y="318" width="156" height="50" rx="4"></rect><text x="450" y="339">BIM 工程</text><text class="node-sub" x="450" y="355">建模 · 协调</text></g>
+              <g class="node"><rect class="node-box" x="616" y="278" width="156" height="50" rx="4"></rect><text x="694" y="299">生产制造</text><text class="node-sub" x="694" y="315">工艺 · 检验</text></g>
+              <g class="node"><rect class="node-box" x="748" y="190" width="140" height="50" rx="4"></rect><text x="818" y="211">安装调试</text><text class="node-sub" x="818" y="227">就位 · 联调</text></g>
+
+              <text class="flow-label" x="450" y="152" text-anchor="middle">散热与空间</text>
+              <text class="flow-label" x="268" y="160" text-anchor="middle">设备接口</text>
+              <text class="flow-label" x="630" y="160" text-anchor="middle">安装荷载</text>
+              <text class="flow-label" x="268" y="278" text-anchor="middle">分缝与连接</text>
+              <text class="flow-label" x="462" y="288" text-anchor="start">模型信息</text>
+              <text class="flow-label" x="630" y="278" text-anchor="middle">工艺约束</text>
+              <text class="flow-label" x="740" y="206" text-anchor="end">运输与吊装</text>
+            </svg>
+            <div class="diagram-caption">
+              <span>图 6.5-A 各专业之间的接口与约束关系（示意）</span>
+              <span>RELATIONSHIP MAP</span>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-top:16px;">
+            <table class="data-table">
+              <caption>表 6.5 主要专业接口与协同要点</caption>
+              <thead>
+                <tr><th>关系对</th><th>接口内容</th><th>协同要点</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>电气 ↔ 结构</strong></td><td>设备荷载、安装基础、进出线开孔。</td><td>设备重量与重心、开孔补强、接地连续性。</td></tr>
+                <tr><td><strong>电气 ↔ 机械</strong></td><td>设备发热量、风道与风口位置。</td><td>散热能力与气流组织，避免热风短路。</td></tr>
+                <tr><td><strong>结构 ↔ 钣金</strong></td><td>围护分缝、板厚、连接方式。</td><td>制造可行性、密封与外观一致性。</td></tr>
+                <tr><td><strong>设计 ↔ 制造</strong></td><td>折弯半径、焊接位置、公差要求。</td><td>在图纸阶段消除不可制造或难装配的结构。</td></tr>
+                <tr><td><strong>BIM ↔ 各专业</strong></td><td>空间、净距、碰撞与安装顺序。</td><td>以模型作为协调依据，问题闭环留痕。</td></tr>
+                <tr><td><strong>制造 ↔ 安装</strong></td><td>吊点、运输限界、装配顺序。</td><td>工厂预装配验证，减少现场不可逆作业。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <nav class="page-pager" aria-label="模块翻页">
+        <a class="pager-link" href="electrical-system.html">
+          <span class="pager-dir">← 上一模块</span>
+          <span class="pager-title">数据中心电气体系</span>
+        </a>
+        <a class="pager-link pager-link--next" href="sheet-metal.html">
+          <span class="pager-dir">下一模块 →</span>
+          <span class="pager-title">钣金工艺与制造工程</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/interactions.js"></script>
+  <script src="../js/diagrams.js"></script>
+  <script src="../js/search.js"></script>
+</body>
+</html>

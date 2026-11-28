@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PTU Cabinet 数字孪生 · PTU Digital Engineering Hub</title>
+  <meta name="description" content="PTU 电气柜数字孪生工程样例：串联产品结构、工程 BOM（EBOM）、制造 BOM（MBOM）、3D 模型组件、工程属性与装配顺序，模型与 BOM 通过唯一 ID 双向关联。">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/digitaltwin.css">
+</head>
+<body data-root="../" data-page="digitaltwin" data-breadcrumb="PTU Cabinet 数字孪生">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div id="site-header"></div>
+
+  <div class="shell">
+    <aside class="page-sidebar" aria-label="本页目录">
+      <div class="side-card">
+        <div class="side-title">本页目录</div>
+        <ul class="side-nav">
+          <li><a class="side-link" href="#dt-model">A · 3D 模型</a></li>
+          <li><a class="side-link" href="#dt-bom">B · 层级 BOM</a></li>
+          <li><a class="side-link" href="#dt-props">C · 工程属性</a></li>
+          <li><a class="side-link" href="#dt-asm">D · 装配过程</a></li>
+          <li><a class="side-link" href="#dt-validation">E · 关联校验</a></li>
+        </ul>
+        <div class="side-meta">
+          交互提示
+          <span class="side-hint">拖拽模型旋转 · 滚轮缩放 · Shift+拖拽平移</span>
+          <span class="side-hint">点击模型零件 → 联动高亮对应 BOM 行与属性</span>
+          <span class="side-hint">点击 BOM 行 → 定位并闪烁对应模型对象</span>
+          <span class="side-hint">切换 EBOM / MBOM，对比设计结构与制造组织</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="page-main" id="main">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="面包屑"></nav>
+
+      <header class="page-head">
+        <span class="eyebrow">DIGITAL TWIN · 产品结构 / EBOM / MBOM / 3D / 装配</span>
+        <h1 class="page-title">PTU Cabinet 数字孪生</h1>
+        <p class="page-lede">
+          以一台示意性 PTU 电气柜（<strong>PTU-CAB-001</strong>）为数字工程样本，串联产品结构、工程 BOM（EBOM）、
+          制造 BOM（MBOM）、3D 模型组件、工程设计属性、制造工艺与装配顺序。模型对象与 BOM 通过
+          <strong>唯一 ID</strong> 双向关联，所有规格、尺寸与重量均为<strong>行业通用示意数据</strong>，
+          不代表任何特定厂商的实际产品。
+        </p>
+        <div class="page-tags">
+          <span class="badge badge--concept">示意性样本数据</span>
+          <span class="badge badge--verify">参数需以项目设计文件为准</span>
+          <span class="badge badge--industry">模型-BOM 唯一 ID 关联</span>
+        </div>
+      </header>
+
+      <!-- ===== 四位一体工作站：模型 / BOM / 装配 / 属性 ===== -->
+      <section class="section viz-section dt-section" aria-label="数字孪生工作站">
+        <div class="dt-grid">
+
+          <!-- A. 交互式 3D 模型 -->
+          <div class="dt-panel dt-cell-model" id="dt-model">
+            <div class="dt-panel-head">
+              <h3>3D 模型 · 柜体</h3>
+              <span class="dt-head-side">PTU-CAB-001 · 拖拽旋转 / 滚轮缩放 / 点选</span>
+            </div>
+            <div class="dt-model-canvas" id="dt-model-canvas">
+              <div class="dt-model-overlay">
+                <button type="button" class="dt-btn" id="btn-explode">爆炸视图</button>
+                <button type="button" class="dt-btn" id="btn-reset-view">重置视角</button>
+                <button type="button" class="dt-btn" id="btn-fasteners">显示紧固件</button>
+                <button type="button" class="dt-btn" id="btn-clear-sel">清除选择</button>
+              </div>
+              <div class="dt-model-hint">左键拖拽旋转 · 滚轮缩放 · Shift+拖拽平移</div>
+            </div>
+            <div class="dt-legend" id="dt-legend"></div>
+          </div>
+
+          <!-- B. 层级 BOM 表 -->
+          <div class="dt-panel dt-cell-bom" id="dt-bom">
+            <div class="dt-panel-head">
+              <h3>层级 BOM</h3>
+              <span class="dt-head-side" id="dt-bom-count">—</span>
+            </div>
+            <div class="dt-bom-bar">
+              <div class="dt-group" role="tablist" aria-label="BOM 视图">
+                <button type="button" class="dt-btn is-active" data-bom="ebom">EBOM 工程</button>
+                <button type="button" class="dt-btn" data-bom="mbom">MBOM 制造</button>
+              </div>
+              <label>子系统
+                <select class="dt-select" id="filter-subsystem">
+                  <option value="all">全部</option>
+                  <option value="A">A 柜体结构</option>
+                  <option value="B">B 电气设备</option>
+                  <option value="C">C 电缆与辅件</option>
+                  <option value="D">D 紧固件</option>
+                  <option value="MFG">MFG 制造分组</option>
+                </select>
+              </label>
+              <label>类型
+                <select class="dt-select" id="filter-category">
+                  <option value="all">全部</option>
+                  <option value="structure">结构件</option>
+                  <option value="sheetmetal">钣金件</option>
+                  <option value="electrical">电气设备</option>
+                  <option value="cable">电缆辅件</option>
+                  <option value="fastener">紧固件</option>
+                </select>
+              </label>
+              <button type="button" class="dt-btn" id="btn-expand-all">展开全部</button>
+              <button type="button" class="dt-btn" id="btn-collapse-all">折叠全部</button>
+            </div>
+            <div class="dt-bom-wrap">
+              <table class="dt-bom" id="dt-bom-table">
+                <thead>
+                  <tr>
+                    <th>零件 / 装配件</th>
+                    <th>级</th>
+                    <th>数量</th>
+                    <th>模型实例</th>
+                    <th>材料</th>
+                    <th>关联</th>
+                  </tr>
+                </thead>
+                <tbody id="dt-bom-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- D. 装配过程时间线 -->
+          <div class="dt-panel dt-cell-asm" id="dt-asm">
+            <div class="dt-panel-head">
+              <h3>装配过程</h3>
+              <span class="dt-head-side">6 阶段示意顺序 · 可配置</span>
+            </div>
+            <div class="dt-stage-list" id="dt-stage-list"></div>
+            <div class="dt-asm-controls">
+              <button type="button" class="dt-btn" id="asm-prev" aria-label="上一步">‹ 上一步</button>
+              <button type="button" class="dt-btn dt-btn--primary" id="asm-play">▶ 自动播放</button>
+              <button type="button" class="dt-btn" id="asm-next" aria-label="下一步">下一步 ›</button>
+              <button type="button" class="dt-btn" id="asm-reset">↺ 重置</button>
+              <div class="dt-asm-progress" aria-label="装配进度"><span id="asm-progress-fill"></span></div>
+            </div>
+            <div class="dt-asm-info" id="dt-asm-info" aria-live="polite"></div>
+          </div>
+
+          <!-- C. 工程属性面板 -->
+          <div class="dt-panel dt-cell-props" id="dt-props">
+            <div class="dt-panel-head">
+              <h3>工程属性</h3>
+              <span class="dt-head-side">选中驱动</span>
+            </div>
+            <div class="dt-prop-head" id="dt-prop-head"></div>
+            <div class="dt-props-body" id="dt-props-body">
+              <div class="empty">在左侧模型或 BOM 表中选择一个对象，查看其工程属性。</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===== E. BOM · 模型 关联校验 ===== -->
+      <section class="section dt-section" id="dt-validation" aria-labelledby="dt-val-title">
+        <div class="dt-panel dt-validation">
+          <div class="dt-panel-head">
+            <h3 id="dt-val-title">BOM · 模型 关联校验</h3>
+            <span class="dt-head-side">实时一致性检查 · 不隐藏缺失关联</span>
+          </div>
+          <div class="dt-val-grid" id="dt-val-grid"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/interactions.js"></script>
+  <script src="../js/digitaltwin-data.js"></script>
+  <script src="../js/digitaltwin.js?v=2"></script>
+</body>
+</html>

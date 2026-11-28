@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PTU 电气与钣金集成可视化 · PTU Digital Engineering Hub</title>
+  <meta name="description" content="PTU 预制电力模组电气系统、钣金结构与装配集成的交互式工程可视化：系统架构、设备-钣金关系、装配仿真与 BIM 约束。">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/integration.css">
+</head>
+<body data-root="../" data-page="integration" data-breadcrumb="PTU 电气与钣金集成可视化">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div id="site-header"></div>
+
+  <div class="shell">
+    <aside class="page-sidebar" aria-label="本页目录">
+      <div class="side-card">
+        <div class="side-title">本页目录</div>
+        <ul class="side-nav">
+          <li><a class="side-link" href="#arch">A · 电气系统架构</a></li>
+          <li><a class="side-link" href="#relation">B · 设备与钣金关系</a></li>
+          <li><a class="side-link" href="#assembly">C · 产品装配仿真</a></li>
+          <li><a class="side-link" href="#bim">D · 工程约束与 BIM</a></li>
+        </ul>
+        <div class="side-meta">
+          交互提示
+          <span class="side-hint">点击电气设备 → 高亮支撑结构与相关钣金件</span>
+          <span class="side-hint">点击钣金零件 → 查看材料、工艺与连接关系</span>
+          <span class="side-hint">装配仿真支持播放 / 暂停 / 爆炸视图</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="page-main" id="main">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="面包屑"></nav>
+
+      <header class="page-head">
+        <span class="eyebrow">INTEGRATION VISUALIZATION · 电气 / 结构 / 钣金 / 装配</span>
+        <h1 class="page-title">PTU 电气与钣金集成可视化</h1>
+        <p class="page-lede">
+          从一台预制电气柜的视角，串联电气系统架构、设备与钣金围护的支撑关系、工厂装配顺序，
+          以及 BIM 到制造交付的工程约束。所有配置与尺寸均为<strong>行业通用示意数据</strong>，
+          不代表任何特定厂商的实际产品。
+        </p>
+        <div class="page-tags">
+          <span class="badge badge--concept">示意性参考架构</span>
+          <span class="badge badge--verify">参数需以项目设计文件为准</span>
+          <span class="badge badge--industry">交互式工程可视化</span>
+        </div>
+      </header>
+
+      <!-- ===== Section A: 电气系统架构 ===== -->
+      <section class="section viz-section" id="arch" aria-labelledby="arch-title">
+        <div class="section-head">
+          <span class="section-index">A</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="arch-title">电气系统架构</h2>
+            <p class="section-desc">点击拓扑图中的任一元件，查看其功能、安装位置、结构支撑需求与相关钣金件。拓扑可切换配置。</p>
+          </div>
+        </div>
+
+        <div class="viz-layout">
+          <div class="viz-canvas" id="arch-canvas">
+            <div class="viz-toolbar">
+              <div class="viz-toolbar-title">一次系统示意图 · 可配置拓扑</div>
+              <div class="viz-config">
+                <label class="cfg-check"><input type="checkbox" id="cfg-hv" checked> 含高压开关柜</label>
+                <label class="cfg-check"><input type="checkbox" id="cfg-tx" checked> 含变压器</label>
+                <label class="cfg-sep">/</label>
+                <span class="cfg-label">市电进线</span>
+                <button type="button" class="cfg-btn is-active" data-feed="single">单路</button>
+                <button type="button" class="cfg-btn" data-feed="dual">双路</button>
+              </div>
+            </div>
+            <div class="svg-wrap" id="elec-svg-wrap"></div>
+            <div class="viz-caption">图示为 PTU 上游供电链路的概念性简化拓扑，实际工程须按项目冗余等级与供电方案设计。</div>
+          </div>
+          <aside class="viz-panel" id="elec-detail" aria-live="polite"></aside>
+        </div>
+      </section>
+
+      <!-- ===== Section B: 设备与钣金关系（核心） ===== -->
+      <section class="section viz-section" id="relation" aria-labelledby="rel-title">
+        <div class="section-head">
+          <span class="section-index">B</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="rel-title">电气设备与钣金结构关系</h2>
+            <p class="section-desc">点击模型中的电气设备，联动高亮其安装支架、支撑梁与相关钣金围护；点击钣金零件查看材料、工艺与连接关系。</p>
+          </div>
+        </div>
+
+        <div class="viz-layout">
+          <div class="viz-canvas" id="rel-canvas">
+            <div class="viz-toolbar">
+              <div class="viz-toolbar-title">柜体爆炸视图 · 等轴测示意</div>
+              <div class="viz-config">
+                <button type="button" class="cfg-btn is-active" data-view="exploded" id="btn-exploded">爆炸视图</button>
+                <button type="button" class="cfg-btn" data-view="assembled" id="btn-assembled">装配视图</button>
+                <button type="button" class="cfg-btn" data-view="clear" id="btn-clear">清除选择</button>
+              </div>
+            </div>
+            <div class="svg-wrap iso-stage" id="enclosure-stage"></div>
+            <div class="legend" id="model-legend"></div>
+            <div class="viz-caption">爆炸偏移仅用于展示层级关系，非实际装配间隙。零件颜色区分结构件 / 钣金件 / 电气设备。</div>
+          </div>
+          <aside class="viz-panel" id="relation-panel" aria-live="polite"></aside>
+        </div>
+      </section>
+
+      <!-- ===== Section C: 产品装配仿真 ===== -->
+      <section class="section viz-section" id="assembly" aria-labelledby="asm-title">
+        <div class="section-head">
+          <span class="section-index">C</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="asm-title">产品装配仿真</h2>
+            <p class="section-desc">六阶段装配顺序示意。使用控制条播放、暂停、步进，或切换爆炸 / 装配视图查看当前阶段状态。</p>
+          </div>
+        </div>
+
+        <div class="asm-controls" id="asm-controls">
+          <button type="button" class="asm-btn" id="asm-prev" aria-label="上一步">‹ 上一步</button>
+          <button type="button" class="asm-btn asm-btn--primary" id="asm-play">▶ 自动播放</button>
+          <button type="button" class="asm-btn" id="asm-next">下一步 ›</button>
+          <span class="cfg-sep">/</span>
+          <button type="button" class="asm-btn" id="asm-reset">↺ 重置</button>
+          <button type="button" class="asm-btn" id="asm-showall">显示全部零件</button>
+          <button type="button" class="asm-btn" id="asm-explode">切换爆炸视图</button>
+          <div class="asm-progress"><span id="asm-progress-fill"></span></div>
+        </div>
+
+        <ol class="asm-timeline" id="asm-timeline"></ol>
+
+        <div class="viz-layout">
+          <div class="viz-canvas">
+            <div class="svg-wrap iso-stage" id="assembly-stage"></div>
+            <div class="viz-caption" id="asm-stage-caption">装配顺序为示意性工作流，实际节拍与工序须按制造工艺文件执行。</div>
+          </div>
+          <aside class="viz-panel" id="assembly-info" aria-live="polite"></aside>
+        </div>
+      </section>
+
+      <!-- ===== Section D: 工程约束与 BIM ===== -->
+      <section class="section viz-section" id="bim" aria-labelledby="bim-title">
+        <div class="section-head">
+          <span class="section-index">D</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="bim-title">工程约束与 BIM 信息</h2>
+            <p class="section-desc">点击下方工程阶段，查看各模型 / 信息阶段的目的与相互关系；约束清单说明集成设计需要平衡的关键项。</p>
+          </div>
+        </div>
+
+        <div class="pipeline" id="bim-pipeline"></div>
+        <div class="bim-detail" id="bim-detail" aria-live="polite"></div>
+
+        <div class="constraints-head">
+          <h3 class="sub-title">关键工程约束清单</h3>
+          <p class="section-desc">这些约束贯穿 BIM 建模、机械设计、钣金展开、制造与装配，决定产品能否正确集成。</p>
+        </div>
+        <div class="constraint-grid" id="constraint-grid"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/interactions.js"></script>
+  <script src="../js/integration.js?v=2"></script>
+</body>
+</html>
